@@ -1,0 +1,3 @@
+.week-card--compact{min-height:250px;height:250px;align-self:center}
+.week-card--compact iframe{height:250px;min-height:250px}
+@media(max-width:900px){.week-card--compact{min-height:205px;height:205px;width:100%}.week-card--compact iframe{height:205px;min-height:205px}}
