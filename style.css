@@ -2611,3 +2611,11 @@ body::after {
   z-index: 1;
   background: #111;
 }
+
+
+/* Sponsorenpagina-link onder de bestaande sponsor-slider */
+.sponsor-page-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:17px;padding:16px 19px;border:1px solid #f0d7c6;border-left:4px solid var(--orange);border-radius:12px;background:#fff8f3}
+.sponsor-page-cta span{color:#555;font-size:13px;font-weight:650}
+.sponsor-page-cta a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:10px 15px;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-size:12px;font-weight:900}
+.sponsor-page-cta a:hover{background:var(--orange)}
+@media(max-width:650px){.sponsor-page-cta{align-items:flex-start;flex-direction:column}.sponsor-page-cta a{width:100%}}
