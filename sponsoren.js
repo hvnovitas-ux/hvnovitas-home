@@ -106,6 +106,47 @@ onValue(ref(db, "sponsors"), snapshot => {
   sponsorGrid.innerHTML = '<p class="empty-state">De sponsoren konden niet worden geladen.</p>';
 });
 
+const DEFAULT_SPONSOR_PAGE_CONTENT = {
+  title: "Word sponsor van HV Novitas",
+  intro: "HV Novitas is de handbalvereniging van Hulst en de enige handbalclub in Zeeuws-Vlaanderen. Sinds 2012 bouwen we met veel enthousiasme aan jeugdhandbal, dameshandbal en recreatief sporten. Om onze vereniging draaiende te houden en verder te ontwikkelen, zijn we blij met bedrijven en ondernemers die ons ondersteunen. Iedere bijdrage helpt!",
+  whyTitle: "Waarom sponsor worden?",
+  benefits: [
+    "Laat jouw bedrijf zien aan leden, ouders, supporters en bezoekers.",
+    "Verbind je naam aan sport en verenigingsleven in Zeeuws-Vlaanderen.",
+    "Draag bij aan de ontwikkeling van jeugd en volwassenen.",
+    "Word onderdeel van het netwerk van sponsoren van HV Novitas."
+  ],
+  howTitle: "Hoe kun je ons steunen?",
+  howText: "Denk aan een bedrijfslogo op onze website, extra aandacht als Sponsor van de week, kledingsponsoring, social media of ondersteuning van evenementen en activiteiten. Ook andere ideeën en bijdragen zijn welkom. We denken graag met je mee.",
+  contactTitle: "Interesse om sponsor te worden?",
+  contactText: "Neem vrijblijvend contact op via info@hvnovitas.nl.",
+  closing: "Samen maken we HV Novitas sterker!"
+};
+
+function renderSponsorPageContent(data = {}) {
+  const content = { ...DEFAULT_SPONSOR_PAGE_CONTENT, ...(data || {}) };
+  document.getElementById("sponsor-page-title").textContent = content.title || DEFAULT_SPONSOR_PAGE_CONTENT.title;
+  document.getElementById("sponsor-page-intro").textContent = content.intro || "";
+  document.getElementById("sponsor-why-title").textContent = content.whyTitle || DEFAULT_SPONSOR_PAGE_CONTENT.whyTitle;
+  document.getElementById("sponsor-how-title").textContent = content.howTitle || DEFAULT_SPONSOR_PAGE_CONTENT.howTitle;
+  document.getElementById("sponsor-how-text").textContent = content.howText || "";
+  document.getElementById("sponsor-contact-title").textContent = content.contactTitle || DEFAULT_SPONSOR_PAGE_CONTENT.contactTitle;
+  document.getElementById("sponsor-contact-text").textContent = content.contactText || "";
+  document.getElementById("sponsor-closing").textContent = content.closing || "";
+  const benefits = Array.isArray(content.benefits) ? content.benefits : DEFAULT_SPONSOR_PAGE_CONTENT.benefits;
+  document.getElementById("sponsor-benefits").innerHTML = benefits
+    .filter(item => String(item || "").trim())
+    .map(item => "<li>" + escapeHtml(item) + "</li>")
+    .join("");
+}
+
+onValue(ref(db, "sponsors/_pageContent"), snapshot => {
+  renderSponsorPageContent(snapshot.val() || DEFAULT_SPONSOR_PAGE_CONTENT);
+}, error => {
+  console.error("Sponsorintro laden mislukt:", error);
+  renderSponsorPageContent(DEFAULT_SPONSOR_PAGE_CONTENT);
+});
+
 function formatEventDate(value) {
   if (!value) return "";
   const date = new Date(value + "T12:00:00");
