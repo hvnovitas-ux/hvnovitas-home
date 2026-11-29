@@ -2565,3 +2565,49 @@ body::after {
     padding-top: 14px !important;
   }
 }
+
+
+/* Naadloze overgang hero naar de brede handbalbanner */
+.hero {
+  position: relative;
+  z-index: 2;
+  box-shadow:
+    0 7px 18px rgba(255, 105, 0, .18),
+    0 1px 0 rgba(255, 145, 35, .75);
+}
+
+.event-banner-section {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: #111 !important;
+  border-top: 1px solid rgba(255, 132, 24, .9);
+  border-bottom: 0;
+  box-shadow:
+    0 -4px 18px rgba(255, 105, 0, .22),
+    inset 0 1px 0 rgba(255, 190, 90, .35);
+}
+
+.event-banner-section::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(255, 115, 0, .15) 0%,
+    #ff7900 18%,
+    #ffd08a 50%,
+    #ff7900 82%,
+    rgba(255, 115, 0, .15) 100%);
+  box-shadow: 0 0 8px rgba(255, 126, 0, .85), 0 0 18px rgba(255, 126, 0, .35);
+}
+
+.event-banner-section iframe {
+  position: relative;
+  z-index: 1;
+  background: #111;
+}
