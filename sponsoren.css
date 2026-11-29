@@ -67,3 +67,23 @@ img{display:block;max-width:100%;height:auto}
 @media(max-width:900px){.sponsor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.spotlight-card{grid-template-columns:minmax(180px,.7fr) 1.3fr;padding:24px;gap:22px}}
 @media(max-width:650px){.site-top{height:auto;min-height:60px;padding:13px 17px}.back-home{font-size:12px}.page-hero{padding:48px 20px 43px}.hero-lead{font-size:15px}.section{padding:44px 18px}.spotlight-card{grid-template-columns:1fr;gap:18px;padding:18px;min-height:0}.spotlight-logo-wrap{min-height:150px}.spotlight-logo{height:125px}.spotlight-copy{text-align:center}.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.sponsor-card{padding:14px 11px}.sponsor-logo-box{height:78px}.sponsor-card h3{font-size:14px}.sponsor-card p{font-size:11px}.event-grid{grid-template-columns:1fr}.become-section{grid-template-columns:1fr;gap:22px}.become-copy{margin:0 auto;text-align:center}.don-nova-banner{margin:0 auto;max-width:400px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sponsor-card,.sponsor-link{transition:none}}
+
+/* Korte, bewerkbare sponsorintroductie */
+.sponsor-info-section{background:#f7f7f7}
+.sponsor-info-shell{width:min(1080px,100%);margin:0 auto;padding:30px;border:1px solid #e7e7e7;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.055)}
+.sponsor-info-intro{max-width:900px;margin:0 auto 24px}
+.sponsor-info-intro h2{margin:0 0 12px;font-size:clamp(28px,4vw,39px);line-height:1.08;letter-spacing:-.04em}
+.sponsor-info-intro>p:last-child{margin:0;color:#555;font-size:15px;line-height:1.65}
+.sponsor-info-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sponsor-info-block{padding:20px;border:1px solid #ececec;border-radius:13px;background:#fcfcfc}
+.sponsor-info-block h3,.sponsor-info-contact h3{margin:0 0 11px;font-size:19px;line-height:1.2}
+.sponsor-info-block p{margin:0;color:#555;font-size:14px;line-height:1.65}
+.sponsor-info-block ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.sponsor-info-block li{position:relative;padding-left:17px;color:#555;font-size:13px;line-height:1.5}
+.sponsor-info-block li::before{content:"";position:absolute;left:0;top:.58em;width:7px;height:7px;border-radius:50%;background:#ff6a00}
+.sponsor-info-footer{display:grid;grid-template-columns:1fr minmax(240px,.65fr);align-items:center;gap:25px;margin-top:20px;padding:22px;border-radius:14px;background:linear-gradient(110deg,#171717,#292929);color:#fff}
+.sponsor-info-contact h3{color:#fff}
+.sponsor-info-contact>p{margin:0 0 7px;color:#e5e5e5;font-size:13px;line-height:1.5}
+.sponsor-info-contact .sponsor-closing{color:#ffad70;font-weight:900}
+.sponsor-info-footer .don-nova-banner{width:min(330px,100%);margin:0 auto}
+@media(max-width:700px){.sponsor-info-shell{padding:18px}.sponsor-info-columns{grid-template-columns:1fr;gap:11px}.sponsor-info-block{padding:16px}.sponsor-info-footer{grid-template-columns:1fr;padding:18px}.sponsor-info-intro>p:last-child{font-size:14px}}
