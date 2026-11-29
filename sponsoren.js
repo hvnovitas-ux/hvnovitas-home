@@ -136,7 +136,7 @@ function renderEvents(snapshot) {
   }).join("");
 }
 
-onValue(ref(db, "sponsorEvents"), renderEvents, error => {
+onValue(ref(db, "sponsors/_events"), renderEvents, error => {
   console.error("Sponsorevenementen laden mislukt:", error);
   eventsSection.hidden = true;
 });
