@@ -97,8 +97,7 @@ onValue(ref(db, "sponsors"), snapshot => {
   const data = snapshot.val() || {};
   const sponsors = Object.entries(data)
     .map(mapSponsor)
-    .filter(sponsor => sponsor.active && sponsor.imageUrl)
-    .sort((a, b) => a.name.localeCompare(b.name, "nl"));
+    .filter(sponsor => sponsor.active && sponsor.imageUrl); // Houd dezelfde Firebase-volgorde aan als Sponsor van de week op de homepage.
   renderSpotlight(sponsors);
   renderSponsorGrid(sponsors);
 }, error => {
