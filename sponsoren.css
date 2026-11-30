@@ -177,15 +177,3 @@ img{display:block;max-width:100%;height:auto}
   .spotlight-logo-wrap{min-height:155px;padding:10px}
   .spotlight-logo.spotlight-don-nova{height:130px}
 }
-
-/* Don Nova-promotie staat rechts in het vaste beeldvak */
-.spotlight-card{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}
-.spotlight-copy{grid-column:1;grid-row:1}
-.spotlight-logo-wrap{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
-.spotlight-logo-wrap .spotlight-don-nova{display:block;width:100%;max-width:100%;height:auto;max-height:240px;object-fit:contain;object-position:center}
-@media(max-width:650px){
-  .spotlight-card{grid-template-columns:minmax(0,1fr)}
-  .spotlight-copy{grid-column:1;grid-row:1}
-  .spotlight-logo-wrap{grid-column:1;grid-row:2;min-height:0}
-  .spotlight-logo-wrap .spotlight-don-nova{max-height:180px}
-}
