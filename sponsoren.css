@@ -90,3 +90,71 @@ img{display:block;max-width:100%;height:auto}
 .sponsor-info-contact .sponsor-closing{color:#ffad70;font-weight:900}
 .sponsor-info-footer .don-nova-banner{width:min(330px,100%);margin:0 auto}
 @media(max-width:700px){.sponsor-info-shell{padding:18px}.sponsor-info-columns{grid-template-columns:1fr;gap:11px}.sponsor-info-block{padding:16px}.sponsor-info-footer{grid-template-columns:1fr;padding:18px}.sponsor-info-intro>p:last-child{font-size:14px}}
+
+/* Sponsorlogo's blijven binnen hun eigen vaste beeldvak */
+.sponsor-card{
+  min-height:255px;
+  height:100%;
+  gap:0;
+}
+.sponsor-card .sponsor-logo-box{
+  display:flex;
+  flex:0 0 132px;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:132px;
+  min-height:132px;
+  max-height:132px;
+  margin:0 0 14px;
+  padding:8px;
+  overflow:hidden;
+  line-height:0;
+}
+.sponsor-card .sponsor-logo-box img{
+  display:block;
+  flex:0 1 auto;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+.sponsor-card h3{
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  min-height:2.4em;
+  margin:0 0 6px;
+  font-size:16px;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:center;
+}
+.sponsor-card .sponsor-card-link{
+  display:inline-block;
+  flex:0 0 auto;
+  margin:10px 0 0;
+  padding:3px 0;
+  line-height:1.35;
+}
+.sponsor-card p,
+.sponsor-card .sponsor-location{
+  max-width:100%;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  .sponsor-card{min-height:220px;padding:13px 10px}
+  .sponsor-card .sponsor-logo-box{
+    flex-basis:92px;
+    height:92px;
+    min-height:92px;
+    max-height:92px;
+    margin-bottom:10px;
+    padding:5px;
+  }
+  .sponsor-card h3{min-height:2.4em;font-size:13px;line-height:1.2}
+}
+
