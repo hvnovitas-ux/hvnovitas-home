@@ -158,3 +158,23 @@ img{display:block;max-width:100%;height:auto}
   .sponsor-card h3{min-height:2.4em;font-size:13px;line-height:1.2}
 }
 
+/* Promotiebeeld Don Nova in het sponsor-uitgelichtvlak */
+.spotlight-logo-wrap{
+  width:100%;
+  min-height:220px;
+  padding:14px;
+  overflow:hidden;
+}
+.spotlight-logo.spotlight-don-nova{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:190px;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:650px){
+  .spotlight-logo-wrap{min-height:155px;padding:10px}
+  .spotlight-logo.spotlight-don-nova{height:130px}
+}
+
