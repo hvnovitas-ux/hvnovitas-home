@@ -21,6 +21,7 @@
     .rec-kicker{margin:0 0 14px;font-size:.76rem;font-weight:900;letter-spacing:.19em;text-transform:uppercase;color:#fff}
     .rec-hero h1{font-size:clamp(2.8rem,6.5vw,5.8rem);line-height:.91;letter-spacing:-.055em;margin:0;color:#171717;font-weight:950}
     .rec-hero h1 span{display:block;color:#fff}
+    .rec-hero h1 span.rec-highlight-word{display:inline;color:#fff}
     .rec-hero-lead{max-width:650px;margin:23px 0 0;color:#fff;font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.65}
     .rec-hero-note{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:28px;border:1px solid #ffffff40;border-radius:18px;background:#11111165;box-shadow:0 16px 36px #0003}
     .rec-hero-note strong{font-size:clamp(1.4rem,2.8vw,2.2rem);line-height:1.1;color:#fff}
@@ -199,7 +200,16 @@
          const rest = title.slice(splitAt + " STOPPEN".length).trim();
          el.innerHTML = esc(first) + (rest ? "<span>" + esc(rest) + "</span>" : "");
        } else {
-         el.textContent = title;
+         const movementMatch = title.match(/beweging/i);
+         if (movementMatch) {
+           const start = movementMatch.index;
+           const word = movementMatch[0];
+           const before = title.slice(0, start);
+           const after = title.slice(start + word.length);
+           el.innerHTML = esc(before) + '<span class="rec-highlight-word">' + esc(word) + '</span>' + esc(after);
+         } else {
+           el.textContent = title;
+         }
        }
      } else {
        el.textContent = value;
