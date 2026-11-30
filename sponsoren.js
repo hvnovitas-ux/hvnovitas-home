@@ -187,5 +187,6 @@ function renderEvents(snapshot) {
 
 onValue(ref(db, "sponsors/_events"), renderEvents, error => {
   console.error("Sponsorevenementen laden mislukt:", error);
-  renderEvents({ val: () => ({}) });
+  eventsSection.hidden = false;
+  eventsGrid.innerHTML = '<p class="empty-state">De evenementensponsoren konden niet worden geladen. De gegevens zijn niet verwijderd; probeer de pagina later opnieuw.</p>';
 });
