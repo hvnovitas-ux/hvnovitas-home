@@ -47,10 +47,10 @@ img{display:block;max-width:100%;height:auto}
 .sponsor-card .sponsor-card-link{margin-top:12px;color:var(--orange-dark);font-size:12px;font-weight:900;text-decoration:none}
 .events-section{background:#fff}
 .events-section .section-heading{text-align:center}
-.event-grid{width:min(1120px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.event-card{width:100%;max-width:1120px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.event-card a{display:flex;align-items:center;justify-content:center;padding:12px;background:#171717;text-decoration:none}
-.event-card img{display:block;width:100%;height:auto;max-height:min(78vh,820px);aspect-ratio:auto;object-fit:contain;object-position:center;background:#171717}
+.event-grid{width:min(1240px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.event-card{width:100%;max-width:1240px;margin:0 auto;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.event-card a{display:flex;align-items:center;justify-content:center;width:100%;padding:0;background:#171717;text-decoration:none}
+.event-card img{display:block;width:100%;height:auto;max-height:none;margin:0 auto;aspect-ratio:auto;object-fit:contain;object-position:center;background:#171717}
 .event-card-body{padding:20px 24px 24px;text-align:center}
 .event-card-body h3{margin:0 0 7px;font-size:clamp(21px,3vw,28px)}
 .event-card-body p{max-width:760px;margin:0 auto;color:#555;font-size:15px;line-height:1.6}
