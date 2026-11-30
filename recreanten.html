@@ -200,7 +200,7 @@
          const rest = title.slice(splitAt + " STOPPEN".length).trim();
          el.innerHTML = esc(first) + (rest ? "<span>" + esc(rest) + "</span>" : "");
        } else {
-         const movementMatch = title.match(/beweging\\s+met/i);
+         const movementMatch = title.match(/beweging\s+met/i);
          if (movementMatch) {
            const start = movementMatch.index;
            const word = movementMatch[0];
