@@ -45,28 +45,25 @@ function getISOWeekNumber(date) {
 }
 
 function renderSpotlight(sponsors) {
-  if (!sponsors.length) {
-    spotlight.innerHTML = '<p class="empty-state">Er zijn op dit moment geen actieve sponsoren.</p>';
-    return;
-  }
-
-  // Zelfde automatische weekroulatie als de sponsorweergave op de homepage.
   const week = getISOWeekNumber(new Date());
-  const sponsor = sponsors[(week - 1) % sponsors.length];
-  const description = sponsor.description || "Deze sponsor ondersteunt HV Novitas. We zijn blij met de betrokkenheid en steun van lokale bedrijven en ondernemers.";
-  const image = '<img class="spotlight-logo spotlight-don-nova" src="/images/don-nova-sponsor.webp" alt="Word sponsor van HV Novitas met Don Nova" loading="eager" decoding="async">';
-  const website = sponsor.website
+  const sponsor = sponsors.length ? sponsors[(week - 1) % sponsors.length] : null;
+  const title = sponsor?.name || "Word sponsor van HV Novitas";
+  const description = sponsor
+    ? (sponsor.description || "Deze sponsor ondersteunt HV Novitas. We zijn blij met de betrokkenheid en steun van lokale bedrijven en ondernemers.")
+    : "Draag onze handbalvereniging een warm hart toe en help mee om handbal in Hulst en Zeeuws-Vlaanderen mogelijk te maken.";
+  const image = '<img class="spotlight-logo spotlight-don-nova" src="/images/don-nova-sponsor.webp" alt="Don Nova – Word sponsor van HV Novitas" loading="eager" decoding="async">';
+  const website = sponsor?.website
     ? '<a class="sponsor-link" href="' + escapeHtml(sponsor.website) + '" target="_blank" rel="noopener noreferrer">Bezoek de website <span aria-hidden="true">→</span></a>'
-    : '<span class="sponsor-link sponsor-link--quiet">Bedankt voor je steun!</span>';
+    : '<a class="sponsor-link" href="mailto:info@hvnovitas.nl?subject=Sponsoring%20HV%20Novitas">Interesse? Neem contact op</a>';
 
   spotlight.innerHTML =
-    '<div class="spotlight-logo-wrap">' + image + '</div>' +
     '<div class="spotlight-copy">' +
-      '<span class="spotlight-tag">Week ' + week + ' · Uitgelicht</span>' +
-      '<h3>' + escapeHtml(sponsor.name) + '</h3>' +
+      (sponsor ? '<span class="spotlight-tag">Week ' + week + ' · Uitgelicht</span>' : '<span class="spotlight-tag">Word partner van Novitas</span>') +
+      '<h3>' + escapeHtml(title) + '</h3>' +
       '<p>' + escapeHtml(description) + '</p>' +
       website +
-    '</div>';
+    '</div>' +
+    '<div class="spotlight-logo-wrap">' + image + '</div>';
 }
 
 function renderSponsorGrid(sponsors) {
