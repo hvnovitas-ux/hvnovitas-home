@@ -54,7 +54,7 @@ function renderSpotlight(sponsors) {
   const week = getISOWeekNumber(new Date());
   const sponsor = sponsors[(week - 1) % sponsors.length];
   const description = sponsor.description || "Deze sponsor ondersteunt HV Novitas. We zijn blij met de betrokkenheid en steun van lokale bedrijven en ondernemers.";
-  const image = '<img class="spotlight-logo" src="' + escapeHtml(sponsor.imageUrl) + '" alt="' + escapeHtml(sponsor.name) + '" loading="eager" decoding="async">';
+  const image = '<img class="spotlight-logo spotlight-don-nova" src="/images/don-nova-sponsor.webp" alt="Word sponsor van HV Novitas met Don Nova" loading="eager" decoding="async">';
   const website = sponsor.website
     ? '<a class="sponsor-link" href="' + escapeHtml(sponsor.website) + '" target="_blank" rel="noopener noreferrer">Bezoek de website <span aria-hidden="true">→</span></a>'
     : '<span class="sponsor-link sponsor-link--quiet">Bedankt voor je steun!</span>';
