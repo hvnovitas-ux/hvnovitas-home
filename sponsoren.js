@@ -154,12 +154,40 @@ function formatEventDate(value) {
   return new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
+const MUSIC_BINGO_IMAGE = "/images/bedankt-sponsors-muziek-bingo.webp";
+
 function renderEvents(snapshot) {
   const data = snapshot.val() || {};
+  const bingoRecord = Object.values(data).find(event =>
+    String(event?.title || "").trim().toLowerCase() === "muziek bingo 2026"
+  );
   const events = Object.entries(data)
     .map(([id, event]) => ({ id, ...event }))
-    .filter(event => event.active !== false && event.imageUrl)
+    .filter(event => event.active !== false && (event.imageUrl || String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"))
+    .map(event => String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"
+      ? { ...event, imageUrl: MUSIC_BINGO_IMAGE }
+      : event)
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+
+  // Toon de bedankfoto ook wanneer het CMS-record nog niet is teruggelezen.
+  // Een bewuste verborgen status in het CMS blijft gerespecteerd.
+  if (!bingoRecord) {
+    events.push({
+      id: "muziek-bingo-2026-fallback",
+      title: "Muziek Bingo 2026",
+      imageUrl: MUSIC_BINGO_IMAGE,
+      description: "Met dank aan alle sponsoren die deze avond mogelijk maakten."
+    });
+  } else if (bingoRecord.active !== false && !events.some(event =>
+    String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"
+  )) {
+    events.push({
+      id: "muziek-bingo-2026-fallback",
+      title: "Muziek Bingo 2026",
+      imageUrl: MUSIC_BINGO_IMAGE,
+      description: "Met dank aan alle sponsoren die deze avond mogelijk maakten."
+    });
+  }
 
   if (!events.length) {
     eventsSection.hidden = true;
@@ -169,7 +197,7 @@ function renderEvents(snapshot) {
 
   eventsSection.hidden = false;
   eventsGrid.innerHTML = events.map(event => {
-    const image = '<img src="' + escapeHtml(event.imageUrl) + '" alt="' + escapeHtml(event.title || "Sponsoren van een HV Novitas evenement") + '" loading="lazy" decoding="async">';
+    const image = '<img src="' + escapeHtml(event.imageUrl) + '" alt="' + escapeHtml(event.title || "Sponsoren van een HV Novitas evenement") + '" loading="eager" decoding="async">';
     const date = formatEventDate(event.date);
     const time = date ? '<time datetime="' + escapeHtml(event.date) + '">' + escapeHtml(date) + '</time>' : "";
     const description = event.description ? '<p>' + escapeHtml(event.description) + '</p>' : "";
@@ -179,5 +207,5 @@ function renderEvents(snapshot) {
 
 onValue(ref(db, "sponsors/_events"), renderEvents, error => {
   console.error("Sponsorevenementen laden mislukt:", error);
-  eventsSection.hidden = true;
+  renderEvents({ val: () => ({}) });
 });
