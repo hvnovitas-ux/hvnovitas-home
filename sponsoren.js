@@ -154,40 +154,12 @@ function formatEventDate(value) {
   return new Intl.DateTimeFormat("nl-NL", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
-const MUSIC_BINGO_IMAGE = "/images/bedankt-sponsors-muziek-bingo.webp";
-
 function renderEvents(snapshot) {
   const data = snapshot.val() || {};
-  const bingoRecord = Object.values(data).find(event =>
-    String(event?.title || "").trim().toLowerCase() === "muziek bingo 2026"
-  );
   const events = Object.entries(data)
     .map(([id, event]) => ({ id, ...event }))
-    .filter(event => event.active !== false && (event.imageUrl || String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"))
-    .map(event => String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"
-      ? { ...event, imageUrl: MUSIC_BINGO_IMAGE }
-      : event)
+    .filter(event => event.active !== false && event.imageUrl)
     .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
-
-  // Toon de bedankfoto ook wanneer het CMS-record nog niet is teruggelezen.
-  // Een bewuste verborgen status in het CMS blijft gerespecteerd.
-  if (!bingoRecord) {
-    events.push({
-      id: "muziek-bingo-2026-fallback",
-      title: "Muziek Bingo 2026",
-      imageUrl: MUSIC_BINGO_IMAGE,
-      description: "Met dank aan alle sponsoren die deze avond mogelijk maakten."
-    });
-  } else if (bingoRecord.active !== false && !events.some(event =>
-    String(event.title || "").trim().toLowerCase() === "muziek bingo 2026"
-  )) {
-    events.push({
-      id: "muziek-bingo-2026-fallback",
-      title: "Muziek Bingo 2026",
-      imageUrl: MUSIC_BINGO_IMAGE,
-      description: "Met dank aan alle sponsoren die deze avond mogelijk maakten."
-    });
-  }
 
   if (!events.length) {
     eventsSection.hidden = true;
@@ -197,13 +169,21 @@ function renderEvents(snapshot) {
 
   eventsSection.hidden = false;
   eventsGrid.innerHTML = events.map(event => {
-    const image = '<img src="' + escapeHtml(event.imageUrl) + '" alt="' + escapeHtml(event.title || "Sponsoren van een HV Novitas evenement") + '" loading="eager" decoding="async">';
+    const imageUrl = normalizeUrl(event.imageUrl);
+    if (!imageUrl) return "";
+    const image = '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(event.title || "Sponsoren van een HV Novitas evenement") + '" loading="eager" decoding="async">';
     const date = formatEventDate(event.date);
     const time = date ? '<time datetime="' + escapeHtml(event.date) + '">' + escapeHtml(date) + '</time>' : "";
     const description = event.description ? '<p>' + escapeHtml(event.description) + '</p>' : "";
-    return '<article class="event-card"><a href="' + escapeHtml(event.imageUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Bekijk afbeelding: ' + escapeHtml(event.title || "Evenement") + '">' + image + '</a><div class="event-card-body">' + time + '<h3>' + escapeHtml(event.title || "Evenement") + '</h3>' + description + '</div></article>';
+    return '<article class="event-card"><a href="' + escapeHtml(imageUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Bekijk afbeelding: ' + escapeHtml(event.title || "Evenement") + '">' + image + '</a><div class="event-card-body">' + time + '<h3>' + escapeHtml(event.title || "Evenement") + '</h3>' + description + '</div></article>';
   }).join("");
+
+  if (!eventsGrid.innerHTML.trim()) {
+    eventsSection.hidden = false;
+    eventsGrid.innerHTML = '<p class="empty-state">Er is een evenement opgeslagen, maar de foto-link is niet geldig. Open het evenement in het CMS en sla de afbeelding opnieuw op.</p>';
+  }
 }
+
 
 onValue(ref(db, "sponsors/_events"), renderEvents, error => {
   console.error("Sponsorevenementen laden mislukt:", error);
