@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
 
+# Keep scheduled and push-triggered runs from racing each other.
 concurrency:
   group: publish-articles-and-sitemap-main
   cancel-in-progress: false
@@ -35,21 +36,38 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate article pages from public Firebase content
-        run: python scripts/sync_articles.py
-
-      - name: Generate and validate sitemap
-        run: python scripts/generate_sitemap.py
-
-      - name: Commit generated articles and sitemap when changed
+      - name: Generate and publish articles and sitemap safely
+        shell: bash
         run: |
-          git add sitemap.xml highlights.html nieuws/ highlights/
-          if git diff --cached --quiet; then
-            echo "Articles and sitemap are already up to date."
-            exit 0
-          fi
-
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(seo): publish news and highlight articles"
-          git push origin HEAD:main
+
+          # A normal push can happen while this job is running. In that case,
+          # start from the newest main and regenerate before trying again.
+          for attempt in 1 2 3; do
+            echo "Publish attempt ${attempt}/3"
+            git fetch origin main
+            git checkout -B main origin/main
+
+            python scripts/sync_articles.py
+            python scripts/generate_sitemap.py
+
+            git add sitemap.xml highlights.html nieuws/ highlights/
+            if git diff --cached --quiet; then
+              echo "Articles and sitemap are already up to date."
+              exit 0
+            fi
+
+            git commit -m "chore(seo): publish news and highlight articles"
+            if git push origin HEAD:main; then
+              echo "Articles and sitemap published successfully."
+              exit 0
+            fi
+
+            echo "Push was rejected because main changed during publishing."
+            sleep 2
+          done
+
+          echo "Could not publish after 3 attempts."
+          exit 1
