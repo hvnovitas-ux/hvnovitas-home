@@ -2715,3 +2715,28 @@ body::after {
 @media (max-width:600px) {
   .event-banner-section {height:calc(100vw * 0.28125) !important;}
 }
+
+
+/* Bannerbeeld Novitas 1600x535: volledige afbeelding op homepage, zonder uitsnede */
+.event-banner-section {
+  display:block !important;
+  width:100% !important;
+  height:33.4375vw !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  background:#101010 !important;
+  line-height:0 !important;
+}
+.event-banner-section iframe {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-height:none !important;
+  border:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
