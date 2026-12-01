@@ -2622,23 +2622,26 @@ body::after {
 
 
 
-/* HV NOVITAS — één centrale regeling voor de homepagebanner */
+
+/* HV NOVITAS HOMEPAGEBANNER — één verhouding, geen vaste pixelhoogte */
 .event-banner-section {
   display:block !important;
-  position:relative;
+  position:relative !important;
   width:100% !important;
-  height:min(28.125vw, 450px) !important;
+  height:auto !important;
+  aspect-ratio:1600 / 450 !important;
   min-height:0 !important;
-  max-height:450px !important;
+  max-height:none !important;
   margin:0 !important;
   padding:0 !important;
   overflow:hidden !important;
   line-height:0 !important;
   background:#101010 !important;
   border-top:1px solid rgba(255,132,24,.9);
-  border-bottom:0;
 }
 .event-banner-section iframe {
+  position:absolute !important;
+  inset:0 !important;
   display:block !important;
   width:100% !important;
   height:100% !important;
@@ -2652,10 +2655,6 @@ body::after {
   padding-top:18px !important;
 }
 @media(max-width:600px) {
-  .event-banner-section {
-    height:28.125vw !important;
-    max-height:none !important;
-  }
   .event-banner-section + main .section.intro {
     padding-top:14px !important;
   }
