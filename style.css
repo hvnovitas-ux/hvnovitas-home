@@ -2641,3 +2641,21 @@ body::after {
     height: max(110px, 28.125vw) !important;
   }
 }
+
+
+/* Definitieve bannerverhouding: de iframe zelf volgt 1600:450 */
+.event-banner-section {
+  width: 100% !important;
+  overflow: hidden;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.event-banner-section iframe {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1600 / 450;
+  min-height: 0 !important;
+  max-height: none !important;
+  border: 0;
+}
