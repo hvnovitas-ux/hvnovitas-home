@@ -2659,3 +2659,33 @@ body::after {
   max-height: none !important;
   border: 0;
 }
+
+
+/* FIX: forceer de homepage-banner op de exacte 1600:450 verhouding */
+.event-banner-section {
+  display: block !important;
+  width: 100% !important;
+  height: calc(100vw * 0.28125) !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  line-height: 0 !important;
+}
+.event-banner-section iframe {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 600px) {
+  .event-banner-section {
+    height: calc(100vw * 0.28125) !important;
+  }
+}
