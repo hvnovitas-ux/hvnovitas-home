@@ -2740,3 +2740,16 @@ body::after {
   margin:0 !important;
   padding:0 !important;
 }
+
+
+/* Definitieve homepagebanner: exact 1600x450, één ononderbroken afbeelding */
+.event-banner-section {
+  display:block !important;width:100% !important;height:28.125vw !important;
+  min-height:0 !important;max-height:none !important;padding:0 !important;
+  margin:0 !important;overflow:hidden !important;background:#101010 !important;line-height:0 !important;
+}
+.event-banner-section iframe {
+  display:block !important;width:100% !important;height:100% !important;
+  min-height:0 !important;max-height:none !important;border:0 !important;margin:0 !important;
+}
+@media(max-width:600px){.event-banner-section{height:28.125vw !important;}}
