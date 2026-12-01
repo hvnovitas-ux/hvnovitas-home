@@ -164,3 +164,20 @@ body.dn-playlist-modal-open{overflow:hidden}
   .dn-feature-photo-wrap{width:100%;max-width:none;justify-self:stretch;aspect-ratio:16/9}
   .dn-feature-photo-wrap img{height:100%;aspect-ratio:16/9}
 }
+
+
+/* Navigatie bovenaan Don Nova: terug naar de homepage en naar het actuele proeftrainingsformulier. */
+.dn-topbar{position:relative;z-index:5;background:#111;border-bottom:4px solid var(--orange)}
+.dn-topbar-inner{width:min(1180px,calc(100% - 40px));min-height:66px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.dn-home-link{display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
+.dn-home-link strong{font-size:1rem;font-weight:900;letter-spacing:.08em}
+.dn-home-link span{font-size:.63rem;font-weight:800;letter-spacing:.11em;color:#ff9a50}
+.dn-trial-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--orange);color:#fff;font-size:.8rem;font-weight:900;letter-spacing:.035em;text-decoration:none;transition:background .18s ease,transform .18s ease}
+.dn-trial-link:hover{background:#ff8a28;transform:translateY(-1px)}
+.dn-home-link:hover{text-decoration:underline}
+@media(max-width:600px){
+  .dn-topbar-inner{width:calc(100% - 28px);min-height:62px;gap:10px}
+  .dn-home-link strong{font-size:.9rem}
+  .dn-home-link span{font-size:.55rem;letter-spacing:.07em}
+  .dn-trial-link{min-height:39px;padding:0 12px;font-size:.68rem}
+}
