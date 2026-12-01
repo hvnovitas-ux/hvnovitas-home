@@ -52,6 +52,47 @@ def safe_id(value: object) -> str:
     return result
 
 
+def related_news_id(highlight_id: str, highlight: dict, news_records: dict) -> str | None:
+    """Return the news record id when a highlight is a copy of that news story."""
+    source_id = str(highlight.get("sourceNewsId") or "").strip()
+    if source_id and isinstance(news_records.get(source_id), dict):
+        source = news_records[source_id]
+        if plain_text(source.get("title")) and str(source.get("text") or "").strip():
+            return source_id
+
+    # Legacy copies created before sourceNewsId was added are matched exactly,
+    # using the same fallback rule as the CMS.
+    try:
+        highlight_created = float(highlight.get("created") or 0)
+    except (TypeError, ValueError):
+        highlight_created = 0
+    if highlight_created <= 0:
+        return None
+
+    for news_id, news_item in news_records.items():
+        if not isinstance(news_item, dict):
+            continue
+        try:
+            news_created = float(news_item.get("created") or 0)
+        except (TypeError, ValueError):
+            continue
+        if (
+            news_created > 0
+            and news_created == highlight_created
+            and str(news_item.get("title") or "") == str(highlight.get("title") or "")
+            and str(news_item.get("text") or "") == str(highlight.get("text") or "")
+            and str(news_item.get("imageUrl") or "") == str(highlight.get("imageUrl") or "")
+            and plain_text(news_item.get("title"))
+            and str(news_item.get("text") or "").strip()
+        ):
+            return str(news_id)
+    return None
+
+
+def article_path(collection: str, record_id: str, title: object) -> str:
+    return "/" + collection + "/" + slugify(title) + "-" + safe_id(record_id) + ".html"
+
+
 def created_datetime(record: dict) -> datetime:
     try:
         milliseconds = float(record.get("created") or 0)
@@ -203,6 +244,7 @@ footer{padding:0 22px 28px;color:#777;font-size:13px}
 
 def sync_collection(collection: str, directory: str) -> int:
     records = fetch_collection(collection)
+    news_records = fetch_collection("news") if collection == "highlights" else {}
     target = ROOT / directory
     target.mkdir(parents=True, exist_ok=True)
     keep = set()
@@ -215,9 +257,15 @@ def sync_collection(collection: str, directory: str) -> int:
         text = str(record.get("text") or "").strip()
         if not title or not text:
             continue
+
+        # A highlight copied from a news item links to the news page instead
+        # of creating a second page with the same content.
+        if collection == "highlights" and related_news_id(str(raw_id), record, news_records):
+            continue
+
         record_id = safe_id(raw_id)
         filename = slugify(title) + "-" + record_id + ".html"
-        canonical = SITE + "/" + directory + "/" + filename
+        canonical = SITE + article_path(directory, record_id, title)
         content = render(record, collection, record_id, canonical)
         target_file = target / filename
         keep.add(filename)
@@ -242,6 +290,7 @@ def sync_collection(collection: str, directory: str) -> int:
 
 def build_highlights_archive() -> None:
     records = fetch_collection("highlights")
+    news_records = fetch_collection("news")
     cards = []
     for raw_id, record in sorted(
         records.items(),
@@ -255,8 +304,12 @@ def build_highlights_archive() -> None:
         if not title or not text:
             continue
         record_id = safe_id(raw_id)
-        filename = slugify(title) + "-" + record_id + ".html"
-        url = "/highlights/" + filename
+        duplicate_news_id = related_news_id(str(raw_id), record, news_records)
+        if duplicate_news_id:
+            news_item = news_records[duplicate_news_id]
+            url = article_path("nieuws", duplicate_news_id, news_item.get("title"))
+        else:
+            url = article_path("highlights", record_id, title)
         created = created_datetime(record)
         date_text = created.strftime("%-d %B %Y")
         excerpt = text if len(text) <= 230 else text[:227].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
@@ -321,8 +374,8 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 28px;color:#777;font-size:1
 </body>
 </html>
 """
-    page = page.replace("%%CARDS%%", "\\n".join(cards) if cards else "<p>Er zijn nog geen verhalen gepubliceerd.</p>")
-    (ROOT / "highlights.html").write_text("<!-- NOVITAS_GENERATED_HIGHLIGHTS_ARCHIVE -->\\n" + page, encoding="utf-8")
+    page = page.replace("%%CARDS%%", "\n".join(cards) if cards else "<p>Er zijn nog geen verhalen gepubliceerd.</p>")
+    (ROOT / "highlights.html").write_text("<!-- NOVITAS_GENERATED_HIGHLIGHTS_ARCHIVE -->\n" + page, encoding="utf-8")
 
 
 def main() -> None:
