@@ -2621,86 +2621,22 @@ body::after {
 @media(max-width:650px){.sponsor-page-cta{align-items:flex-start;flex-direction:column}.sponsor-page-cta a{width:100%}}
 
 
-/* HV Novitas evenementenbanner: volledige 1600x450 verhouding op de homepage */
-.event-banner-section {
-  width: 100%;
-  padding: 0 !important;
-  margin: 0 !important;
-  line-height: 0;
-  overflow: hidden;
-}
-.event-banner-section iframe {
-  display: block;
-  width: 100%;
-  height: clamp(110px, 28.125vw, 520px) !important;
-  min-height: 0;
-  border: 0;
-}
-@media (max-width: 600px) {
-  .event-banner-section iframe {
-    height: max(110px, 28.125vw) !important;
-  }
-}
 
-
-/* Definitieve bannerverhouding: de iframe zelf volgt 1600:450 */
-.event-banner-section {
-  width: 100% !important;
-  overflow: hidden;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-.event-banner-section iframe {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 1600 / 450;
-  min-height: 0 !important;
-  max-height: none !important;
-  border: 0;
-}
-
-
-/* FIX: forceer de homepage-banner op de exacte 1600:450 verhouding */
-.event-banner-section {
-  display: block !important;
-  width: 100% !important;
-  height: calc(100vw * 0.28125) !important;
-  max-height: none !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  overflow: hidden !important;
-  line-height: 0 !important;
-}
-.event-banner-section iframe {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  border: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-@media (max-width: 600px) {
-  .event-banner-section {
-    height: calc(100vw * 0.28125) !important;
-  }
-}
-
-
-/* HV NOVITAS BANNER — vaste verhouding 1600:450, iframe en sectie gelijk */
+/* HV NOVITAS — één centrale regeling voor de homepagebanner */
 .event-banner-section {
   display:block !important;
+  position:relative;
   width:100% !important;
-  height:calc(100vw * 0.28125) !important;
-  padding:0 !important;
+  height:min(28.125vw, 450px) !important;
+  min-height:0 !important;
+  max-height:450px !important;
   margin:0 !important;
+  padding:0 !important;
   overflow:hidden !important;
   line-height:0 !important;
   background:#101010 !important;
+  border-top:1px solid rgba(255,132,24,.9);
+  border-bottom:0;
 }
 .event-banner-section iframe {
   display:block !important;
@@ -2708,81 +2644,19 @@ body::after {
   height:100% !important;
   min-height:0 !important;
   max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
   border:0 !important;
-  margin:0 !important;
-  padding:0 !important;
 }
-@media (max-width:600px) {
-  .event-banner-section {height:calc(100vw * 0.28125) !important;}
-}
-
-
-/* Bannerbeeld Novitas 1600x535: volledige afbeelding op homepage, zonder uitsnede */
-.event-banner-section {
-  display:block !important;
-  width:100% !important;
-  height:33.4375vw !important;
-  min-height:0 !important;
-  max-height:none !important;
-  padding:0 !important;
-  margin:0 !important;
-  overflow:hidden !important;
-  background:#101010 !important;
-  line-height:0 !important;
-}
-.event-banner-section iframe {
-  display:block !important;
-  width:100% !important;
-  height:100% !important;
-  min-height:0 !important;
-  max-height:none !important;
-  border:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-
-
-/* Definitieve homepagebanner: exact 1600x450, één ononderbroken afbeelding */
-.event-banner-section {
-  display:block !important;width:100% !important;height:28.125vw !important;
-  min-height:0 !important;max-height:none !important;padding:0 !important;
-  margin:0 !important;overflow:hidden !important;background:#101010 !important;line-height:0 !important;
-}
-.event-banner-section iframe {
-  display:block !important;width:100% !important;height:100% !important;
-  min-height:0 !important;max-height:none !important;border:0 !important;margin:0 !important;
-}
-@media(max-width:600px){.event-banner-section{height:28.125vw !important;}}
-
-
-/* Banner iets compacter: 1600:400 verhouding op de homepage */
-.event-banner-section {
-  height:25vw !important;
-}
-.event-banner-section iframe {
-  height:100% !important;
-}
-@media(max-width:600px){
-  .event-banner-section {height:25vw !important;}
-}
-
-
-/* Correctie na controle van screenshot: 25vw sneed de banner af.
-   Terug naar de werkelijke beeldverhouding 1600:450 en nooit croppen. */
-.event-banner-section {
-  height:28.125vw !important;
-  min-height:0 !important;
-  max-height:none !important;
-  overflow:hidden !important;
-}
-.event-banner-section iframe {
-  height:28.125vw !important;
-  min-height:0 !important;
-  max-height:none !important;
+.event-banner-section + main .section.intro {
+  padding-top:18px !important;
 }
 @media(max-width:600px) {
-  .event-banner-section,
-  .event-banner-section iframe {
+  .event-banner-section {
     height:28.125vw !important;
+    max-height:none !important;
+  }
+  .event-banner-section + main .section.intro {
+    padding-top:14px !important;
   }
 }
