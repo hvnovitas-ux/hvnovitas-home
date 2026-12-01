@@ -262,7 +262,7 @@ def build_highlights_archive() -> None:
         excerpt = text if len(text) <= 230 else text[:227].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
         image_url = str(record.get("imageUrl") or "").strip()
         image_html = ""
-        if re.fullmatch(r"https://[^\\s\\"'<>]+", image_url, flags=re.IGNORECASE):
+        if re.fullmatch(r'https://[^\s"<>]+', image_url, flags=re.IGNORECASE):
             image_html = '<img src="' + html.escape(image_url, quote=True) + '" alt="' + html.escape(title, quote=True) + '" loading="lazy">'
         cards.append(
             '<article class="story-card">' + image_html
