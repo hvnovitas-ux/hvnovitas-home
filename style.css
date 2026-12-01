@@ -2689,3 +2689,29 @@ body::after {
     height: calc(100vw * 0.28125) !important;
   }
 }
+
+
+/* HV NOVITAS BANNER — vaste verhouding 1600:450, iframe en sectie gelijk */
+.event-banner-section {
+  display:block !important;
+  width:100% !important;
+  height:calc(100vw * 0.28125) !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  line-height:0 !important;
+  background:#101010 !important;
+}
+.event-banner-section iframe {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-height:0 !important;
+  max-height:none !important;
+  border:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+@media (max-width:600px) {
+  .event-banner-section {height:calc(100vw * 0.28125) !important;}
+}
