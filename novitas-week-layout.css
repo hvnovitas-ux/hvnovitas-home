@@ -440,3 +440,21 @@
   .week-card{height:320px!important;min-height:320px!important;max-height:320px!important}
   .week-video-card iframe{height:100%!important;min-height:100%!important;max-height:100%!important}
 }
+
+
+/* Video van de Week: meer ademruimte zodat de YouTube-speler niet wordt samengedrukt. */
+@media(min-width:901px){
+  .week-grid{grid-auto-rows:520px!important}
+  .week-card{height:520px!important;min-height:520px!important;max-height:520px!important}
+  .week-video-card iframe,.week-sponsor-card iframe{height:520px!important;min-height:520px!important;max-height:520px!important}
+}
+@media(min-width:601px) and (max-width:900px){
+  .week-grid{grid-auto-rows:430px!important}
+  .week-card{height:430px!important;min-height:430px!important;max-height:430px!important}
+  .week-video-card iframe,.week-sponsor-card iframe{height:430px!important;min-height:430px!important;max-height:430px!important}
+}
+@media(max-width:600px){
+  .week-grid{grid-auto-rows:400px!important}
+  .week-card{height:400px!important;min-height:400px!important;max-height:400px!important}
+  .week-video-card iframe,.week-sponsor-card iframe{height:400px!important;min-height:400px!important;max-height:400px!important}
+}
