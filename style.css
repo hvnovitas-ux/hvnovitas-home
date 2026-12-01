@@ -2659,3 +2659,23 @@ body::after {
     padding-top:14px !important;
   }
 }
+
+
+/* Responsieve hoogte voor de brede campagnebanner: schaalt mee met de viewport. */
+.event-banner-section{
+  height:clamp(120px, 28.125vw, 450px)!important;
+  min-height:0!important;
+  max-height:450px!important;
+  aspect-ratio:auto!important;
+}
+.event-banner-section iframe{
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+}
+@media(max-width:600px){
+  .event-banner-section{
+    height:clamp(105px, 28.125vw, 170px)!important;
+    max-height:170px!important;
+  }
+}
