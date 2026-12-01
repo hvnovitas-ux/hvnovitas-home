@@ -103,6 +103,43 @@ def created_datetime(record: dict) -> datetime:
     return datetime.now(TZ)
 
 
+DUTCH_MONTHS = (
+    "januari", "februari", "maart", "april", "mei", "juni",
+    "juli", "augustus", "september", "oktober", "november", "december",
+)
+
+
+def parse_event_date(value: object):
+    """Parse the CMS date field, which stores the date the event took place."""
+    try:
+        return datetime.strptime(str(value or "").strip(), "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+
+
+def format_event_date(value: object) -> str:
+    event_date = parse_event_date(value)
+    if not event_date:
+        return "Datum niet vermeld"
+    return (
+        f"{event_date.day} {DUTCH_MONTHS[event_date.month - 1]} "
+        f"{event_date.year}"
+    )
+
+
+def archive_sort_key(item: tuple[str, dict]):
+    """Order archive cards by event date, not by the date they were entered."""
+    record = item[1]
+    event_date = parse_event_date(record.get("date"))
+    if event_date:
+        return (1, event_date.toordinal())
+    try:
+        created = float(record.get("created") or 0)
+    except (TypeError, ValueError):
+        created = 0
+    return (0, created)
+
+
 def meta_description(body: str, title: str) -> str:
     source = body or title
     if len(source) <= 155:
@@ -294,7 +331,7 @@ def build_highlights_archive() -> None:
     cards = []
     for raw_id, record in sorted(
         records.items(),
-        key=lambda item: float(item[1].get("created") or 0) if isinstance(item[1], dict) else 0,
+        key=lambda item: archive_sort_key(item) if isinstance(item[1], dict) else (0, 0),
         reverse=True,
     ):
         if not isinstance(record, dict):
@@ -310,8 +347,7 @@ def build_highlights_archive() -> None:
             url = article_path("nieuws", duplicate_news_id, news_item.get("title"))
         else:
             url = article_path("highlights", record_id, title)
-        created = created_datetime(record)
-        date_text = created.strftime("%-d %B %Y")
+        date_text = format_event_date(record.get("date"))
         excerpt = text if len(text) <= 230 else text[:227].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
         image_url = str(record.get("imageUrl") or "").strip()
         image_html = ""
@@ -319,7 +355,7 @@ def build_highlights_archive() -> None:
             image_html = '<img src="' + html.escape(image_url, quote=True) + '" alt="' + html.escape(title, quote=True) + '" loading="lazy">'
         cards.append(
             '<article class="story-card">' + image_html
-            + '<div class="story-content"><p class="story-date">' + html.escape(date_text) + '</p>'
+            + '<div class="story-content"><p class="story-date">Datum gebeurtenis: ' + html.escape(date_text) + '</p>'
             + '<h2><a href="' + html.escape(url, quote=True) + '">' + html.escape(title) + '</a></h2>'
             + '<p>' + html.escape(excerpt) + '</p>'
             + '<a class="read-more" href="' + html.escape(url, quote=True) + '">Lees het volledige verhaal</a>'
