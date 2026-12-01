@@ -43,7 +43,7 @@ jobs:
 
       - name: Commit generated articles and sitemap when changed
         run: |
-          git add sitemap.xml nieuws/ highlights/
+          git add sitemap.xml highlights.html nieuws/ highlights/
           if git diff --cached --quiet; then
             echo "Articles and sitemap are already up to date."
             exit 0
