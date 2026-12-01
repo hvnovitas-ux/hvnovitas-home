@@ -1,4 +1,4 @@
-name: Update sitemap
+name: Publish articles and update sitemap
 
 on:
   push:
@@ -8,18 +8,21 @@ on:
       - "*.html"
       - "**/*.html"
       - "scripts/generate_sitemap.py"
+      - "scripts/sync_articles.py"
       - ".github/workflows/update-sitemap.yml"
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-sitemap-main
-  cancel-in-progress: true
+  group: publish-articles-and-sitemap-main
+  cancel-in-progress: false
 
 jobs:
-  generate-sitemap:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - name: Check out website
@@ -32,18 +35,21 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Generate article pages from public Firebase content
+        run: python scripts/sync_articles.py
+
       - name: Generate and validate sitemap
         run: python scripts/generate_sitemap.py
 
-      - name: Commit sitemap when changed
+      - name: Commit generated articles and sitemap when changed
         run: |
-          if git diff --quiet -- sitemap.xml; then
-            echo "Sitemap is already up to date."
+          git add sitemap.xml nieuws/ highlights/
+          if git diff --cached --quiet; then
+            echo "Articles and sitemap are already up to date."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          git commit -m "chore(seo): update sitemap"
+          git commit -m "chore(seo): publish news and highlight articles"
           git push origin HEAD:main
