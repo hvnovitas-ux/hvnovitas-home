@@ -42,24 +42,11 @@ if (container) {
             <p class="homepage-latest-text">${escapeHTML(latest.text || "")}</p>
             <div class="homepage-latest-date">${formatDate(latest.created)}</div>
           </div>
-          <aside class="homepage-latest-ad" aria-label="Advertentie">
-            <ins class="adsbygoogle"
-              style="display:block"
-              data-ad-client="ca-pub-8196697024976069"
-              data-ad-slot="6891092389"
-              data-ad-format="auto"
-              data-full-width-responsive="true"></ins>
-          </aside>
         </div>
         ${latest.imageUrl ? `<img class="homepage-latest-image" src="${escapeHTML(latest.imageUrl)}" alt="${escapeHTML(latest.title || "Nieuws")}" loading="lazy">` : ""}
       </article>
     `;
 
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (error) {
-      console.warn("AdSense-advertentie kon nog niet worden geladen:", error);
-    }
   }, (error) => {
     console.error("Laatste nieuws laden mislukt:", error);
     container.innerHTML = '<div class="homepage-news-empty">Het nieuws kon momenteel niet worden geladen.</div>';
