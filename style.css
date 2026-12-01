@@ -2619,3 +2619,25 @@ body::after {
 .sponsor-page-cta a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:10px 15px;border-radius:999px;background:#171717;color:#fff;text-decoration:none;font-size:12px;font-weight:900}
 .sponsor-page-cta a:hover{background:var(--orange)}
 @media(max-width:650px){.sponsor-page-cta{align-items:flex-start;flex-direction:column}.sponsor-page-cta a{width:100%}}
+
+
+/* HV Novitas evenementenbanner: volledige 1600x450 verhouding op de homepage */
+.event-banner-section {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0;
+  overflow: hidden;
+}
+.event-banner-section iframe {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 28.125vw, 520px) !important;
+  min-height: 0;
+  border: 0;
+}
+@media (max-width: 600px) {
+  .event-banner-section iframe {
+    height: max(110px, 28.125vw) !important;
+  }
+}
