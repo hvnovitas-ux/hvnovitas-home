@@ -2765,3 +2765,24 @@ body::after {
 @media(max-width:600px){
   .event-banner-section {height:25vw !important;}
 }
+
+
+/* Correctie na controle van screenshot: 25vw sneed de banner af.
+   Terug naar de werkelijke beeldverhouding 1600:450 en nooit croppen. */
+.event-banner-section {
+  height:28.125vw !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:hidden !important;
+}
+.event-banner-section iframe {
+  height:28.125vw !important;
+  min-height:0 !important;
+  max-height:none !important;
+}
+@media(max-width:600px) {
+  .event-banner-section,
+  .event-banner-section iframe {
+    height:28.125vw !important;
+  }
+}
