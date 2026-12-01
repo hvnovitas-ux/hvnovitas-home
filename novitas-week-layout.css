@@ -397,3 +397,46 @@
   min-height:100%!important;
   border:0!important;
 }
+
+
+/* Update december 2026: Video van de Week krijgt de hoofdruimte, quiz blijft ernaast. */
+.week-grid{
+  grid-template-columns:minmax(0,1.72fr) minmax(320px,.88fr)!important;
+  grid-auto-rows:466px!important;
+}
+.week-video-card{
+  grid-column:auto!important;
+  width:100%!important;
+}
+.week-quiz-card{
+  grid-column:auto!important;
+  width:100%!important;
+}
+.week-video-card iframe{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  max-height:100%!important;
+}
+@media(min-width:901px) and (max-width:1100px){
+  .week-grid{
+    grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr)!important;
+    grid-auto-rows:466px!important;
+  }
+  .week-quiz-card{grid-column:auto!important}
+}
+@media(max-width:900px){
+  .week-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:340px!important;
+  }
+  .week-video-card,.week-quiz-card{grid-column:auto!important}
+  .week-card{height:340px!important;min-height:340px!important;max-height:340px!important}
+  .week-video-card iframe{height:100%!important;min-height:100%!important;max-height:100%!important}
+}
+@media(max-width:600px){
+  .week-grid{grid-auto-rows:320px!important}
+  .week-card{height:320px!important;min-height:320px!important;max-height:320px!important}
+  .week-video-card iframe{height:100%!important;min-height:100%!important;max-height:100%!important}
+}
