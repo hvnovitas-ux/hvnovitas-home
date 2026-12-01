@@ -1,74 +1,43 @@
 <!DOCTYPE html>
 <html lang="nl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>HV Novitas Nieuws</title>
+<title>Nieuws over HV Novitas en handbal in Hulst</title>
+<meta name="description" content="Lees het laatste nieuws van HV Novitas uit Hulst. Wedstrijdverslagen, clubnieuws, activiteiten, jeugdhandbal en recreatief handbal in Zeeuws-Vlaanderen.">
 <link rel="canonical" href="https://www.hvnovitas.nl/news.html">
-
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nieuws over HV Novitas en handbal in Hulst">
+<meta property="og:description" content="Het laatste nieuws, verhalen en activiteiten van handbalvereniging HV Novitas in Hulst.">
+<meta property="og:url" content="https://www.hvnovitas.nl/news.html">
 <style>
-
-body {
-    font-family: Arial;
-    margin: 0;
-    background: #f4f6f8;
-}
-
-.topbar {
-    background: #222;
-    color: white;
-    padding: 15px;
-    font-size: 18px;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
-
-.news-item {
-    background: white;
-    padding: 15px;
-    margin-bottom: 12px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-.news-item img {
-    margin-top: 10px;
-    border-radius: 10px;
-}
-
-small {
-    color: gray;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#242424;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+.topbar{background:#171717;color:#fff;padding:17px 22px;border-bottom:5px solid #ff6a00;font-weight:800;font-size:19px}
+.container{max-width:950px;margin:0 auto;padding:30px 20px 50px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.2;margin:0 0 8px;color:#171717}
+.intro{color:#5f6368;margin:0 0 24px}
+.news-item{background:#fff;padding:22px;margin-bottom:16px;border-radius:13px;box-shadow:0 3px 14px rgba(0,0,0,.05)}
+.news-item h2{font-size:23px;line-height:1.3;margin:0 0 5px}
+.news-item h2 a{color:#202020;text-decoration:none}
+.news-item h2 a:hover,.read-more:hover{text-decoration:underline}
+.news-date{font-size:13px;color:#777;margin:0 0 14px}
+.news-image{display:block;width:100%;max-height:430px;object-fit:cover;border-radius:9px;margin:0 0 15px}
+.news-text{white-space:normal;overflow-wrap:anywhere;margin:0 0 14px}
+.read-more{color:#b84b00;font-weight:700;text-decoration:none}
+.empty{background:#fff;padding:22px;border-radius:12px;color:#666}
+@media(max-width:600px){.container{padding:22px 12px 35px}.news-item{padding:17px}.news-item h2{font-size:20px}}
 </style>
-
 </head>
-
 <body>
-
-<div class="topbar">
-🧡 HV NOVITAS NIEUWS
+<div class="topbar">HV NOVITAS NIEUWS</div>
+<main class="container">
+<h1>Nieuws van HV Novitas</h1>
+<p class="intro">Nieuws, activiteiten en verhalen van handbalvereniging HV Novitas in Hulst en Zeeuws-Vlaanderen.</p>
+<div id="newsList" aria-live="polite">
+<p class="empty">Nieuwsberichten worden geladen...</p>
 </div>
-
-<div class="container">
-
-    <!-- 🔥 hier komt alles uit Firebase -->
-    <div id="newsList"></div>
-
-</div>
-
-<!-- FIREBASE -->
-<script type="module" src="/firebase.js"></script>
-
-<!-- 🔥 BELANGRIJK: DIT IS DE JUISTE -->
+</main>
 <script type="module" src="/news.js"></script>
-
 </body>
 </html>
