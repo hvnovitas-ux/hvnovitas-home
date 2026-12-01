@@ -238,10 +238,98 @@ def sync_collection(collection: str, directory: str) -> int:
     return count
 
 
+
+
+def build_highlights_archive() -> None:
+    records = fetch_collection("highlights")
+    cards = []
+    for raw_id, record in sorted(
+        records.items(),
+        key=lambda item: float(item[1].get("created") or 0) if isinstance(item[1], dict) else 0,
+        reverse=True,
+    ):
+        if not isinstance(record, dict):
+            continue
+        title = plain_text(record.get("title"))
+        text = plain_text(record.get("text"))
+        if not title or not text:
+            continue
+        record_id = safe_id(raw_id)
+        filename = slugify(title) + "-" + record_id + ".html"
+        url = "/highlights/" + filename
+        created = created_datetime(record)
+        date_text = created.strftime("%-d %B %Y")
+        excerpt = text if len(text) <= 230 else text[:227].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
+        image_url = str(record.get("imageUrl") or "").strip()
+        image_html = ""
+        if re.fullmatch(r"https://[^\\s\\"'<>]+", image_url, flags=re.IGNORECASE):
+            image_html = '<img src="' + html.escape(image_url, quote=True) + '" alt="' + html.escape(title, quote=True) + '" loading="lazy">'
+        cards.append(
+            '<article class="story-card">' + image_html
+            + '<div class="story-content"><p class="story-date">' + html.escape(date_text) + '</p>'
+            + '<h2><a href="' + html.escape(url, quote=True) + '">' + html.escape(title) + '</a></h2>'
+            + '<p>' + html.escape(excerpt) + '</p>'
+            + '<a class="read-more" href="' + html.escape(url, quote=True) + '">Lees het volledige verhaal</a>'
+            + '</div></article>'
+        )
+
+    page = """<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verhalen en activiteiten | HV Novitas Hulst</title>
+<meta name="description" content="Bekijk de verhalen, activiteiten en hoogtepunten van HV Novitas. Van jeugdhandbal en toernooien tot recreatief handbal in Hulst en Zeeuws-Vlaanderen.">
+<link rel="canonical" href="https://www.hvnovitas.nl/highlights.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Verhalen en activiteiten | HV Novitas">
+<meta property="og:description" content="Verhalen en hoogtepunten van handbalvereniging HV Novitas in Hulst.">
+<meta property="og:url" content="https://www.hvnovitas.nl/highlights.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:#242424;font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{background:#171717;color:#fff;padding:17px 22px;border-bottom:5px solid #ff6a00;font-weight:800;font-size:19px}
+main{max-width:1050px;margin:0 auto;padding:32px 20px 50px}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.2;margin:0 0 8px;color:#171717}
+.intro{color:#5f6368;margin:0 0 25px;max-width:780px}
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.story-card{overflow:hidden;background:#fff;border-radius:13px;box-shadow:0 3px 14px rgba(0,0,0,.05)}
+.story-card img{display:block;width:100%;height:220px;object-fit:cover;background:#eee}
+.story-content{padding:20px}
+.story-date{font-size:13px;color:#777;margin:0 0 6px}
+.story-card h2{font-size:21px;line-height:1.3;margin:0 0 10px}
+.story-card h2 a{color:#191919;text-decoration:none}
+.story-card h2 a:hover,.read-more:hover{text-decoration:underline}
+.story-card p:not(.story-date){color:#555;margin:0 0 14px}
+.read-more{color:#b84b00;font-weight:700;text-decoration:none}
+.back{display:inline-block;margin-bottom:18px;color:#b84b00;text-decoration:none;font-weight:700}
+footer{max-width:1050px;margin:0 auto;padding:0 20px 28px;color:#777;font-size:13px}
+@media(max-width:700px){main{padding:22px 12px 35px}.story-grid{grid-template-columns:1fr}.story-card img{height:200px}}
+</style>
+</head>
+<body>
+<header>HV NOVITAS</header>
+<main>
+<a class="back" href="https://www.hvnovitas.nl/">← Terug naar de homepage</a>
+<h1>Verhalen en activiteiten van HV Novitas</h1>
+<p class="intro">Hier vind je onze verhalen en hoogtepunten: over jeugdhandbal, wedstrijden, toernooien, schoolhandbal, recreatief handbal, activiteiten en alles wat onze vereniging in Hulst bezighoudt.</p>
+<div class="story-grid">
+%%CARDS%%
+</div>
+</main>
+<footer>HV Novitas · Handbalclub in Hulst, Zeeuws-Vlaanderen</footer>
+</body>
+</html>
+"""
+    page = page.replace("%%CARDS%%", "\\n".join(cards) if cards else "<p>Er zijn nog geen verhalen gepubliceerd.</p>")
+    (ROOT / "highlights.html").write_text("<!-- NOVITAS_GENERATED_HIGHLIGHTS_ARCHIVE -->\\n" + page, encoding="utf-8")
+
+
 def main() -> None:
     news_count = sync_collection("news", "nieuws")
     highlight_count = sync_collection("highlights", "highlights")
-    print("Gepubliceerd: " + str(news_count) + " nieuwsartikelen en " + str(highlight_count) + " highlights.")
+    build_highlights_archive()
+    print("Gepubliceerd: " + str(news_count) + " nieuwsartikelen en " + str(highlight_count) + " highlights plus het openbare overzicht.")
 
 
 if __name__ == "__main__":
