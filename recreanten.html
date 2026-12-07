@@ -165,8 +165,8 @@
       </div>
       <div class="rec-copy-panel">
         <div id="healthBody">
-          <p>Uit landelijk onderzoek onder 492 deelnemers aan beweeggroepen blijkt dat samen sporten meer kan opleveren dan alleen lichamelijke activiteit. Deelnemers ervaren onder andere nieuwe contacten, meer plezier in bewegen en een betere conditie.</p>
-          <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
+          <p>Uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen blijkt dat samen sporten veel meer kan opleveren dan alleen bewegen. 94% deed nieuwe contacten op, 85% heeft meer plezier in bewegen, 84% ervaart een betere conditie en 69% voelt zich meer onderdeel van de groep.</p>
+          <p>Dat is ook wat we bij HV Novitas belangrijk vinden: lekker handballen, bewegen en samen plezier maken. Beginners en oud-handballers doen mee op hun eigen niveau. Geen competitie of prestatiedruk, maar leuke oefeningen, samen spelen en vooral veel lol.</p>
         </div>
         <div class="rec-impact-grid" aria-label="Resultaten uit landelijk onderzoek naar samen sporten">
           <div class="rec-impact-card"><strong id="impactContactsValue">94%</strong><span id="impactContactsLabel">doet nieuwe sociale contacten op</span></div>
@@ -174,7 +174,7 @@
           <div class="rec-impact-card"><strong id="impactFitnessValue">84%</strong><span id="impactFitnessLabel">ervaart een verbeterde conditie</span></div>
           <div class="rec-impact-card"><strong id="impactBelongingValue">69%</strong><span id="impactBelongingLabel">heeft meer het gevoel erbij te horen</span></div>
         </div>
-        <p class="rec-impact-note" id="healthSourceNote">Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar. De cijfers geven hun ervaringen weer; het zijn geen onderzoeksresultaten van HV Novitas.</p>
+        <p class="rec-impact-note" id="healthSourceNote">De cijfers komen uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen. Het gaat om hun eigen ervaringen, niet om een meting bij HV Novitas.</p>
       </div>
     </div>
   </section>
@@ -319,8 +319,11 @@
     });
     const brandedResearchBody = "Sporten in een groep doet meer dan je conditie aanspreken. Het biedt structuur, plezier en contact met anderen. Deelnemers aan " + "Old" + "Stars geven aan dat ze door samen sporten nieuwe mensen ontmoeten en zich meer verbonden voelen.\n\nOok bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.";
     if (s.healthBody === brandedResearchBody) s.healthBody = currentDefaults.healthBody;
-    if (s.healthSourceNote && (s.healthSourceNote.startsWith("De impactmeting is ingevuld door 492 ") || s.healthSourceNote.includes("4% van de respondenten beoefende handbal"))) {
-      s.healthSourceNote = "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar. De cijfers geven hun ervaringen weer; het zijn geen onderzoeksresultaten van HV Novitas.";
+    if (s.healthBody === currentDefaults.healthBody || (s.healthBody && s.healthBody.startsWith("Uit landelijk onderzoek onder 492 deelnemers aan beweeggroepen blijkt"))) {
+      s.healthBody = "Uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen blijkt dat samen sporten veel meer kan opleveren dan alleen bewegen. 94% deed nieuwe contacten op, 85% heeft meer plezier in bewegen, 84% ervaart een betere conditie en 69% voelt zich meer onderdeel van de groep.\n\nDat is ook wat we bij HV Novitas belangrijk vinden: lekker handballen, bewegen en samen plezier maken. Beginners en oud-handballers doen mee op hun eigen niveau. Geen competitie of prestatiedruk, maar leuke oefeningen, samen spelen en vooral veel lol.";
+    }
+    if (s.healthSourceNote && (s.healthSourceNote === "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar. De cijfers geven hun ervaringen weer; het zijn geen onderzoeksresultaten van HV Novitas." || s.healthSourceNote === "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. De percentages geven de ervaringen van deze deelnemers weer en zijn geen onderzoeksresultaten van HV Novitas." || s.healthSourceNote.startsWith("De impactmeting is ingevuld door 492 "))) {
+      s.healthSourceNote = "De cijfers komen uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen. Het gaat om hun eigen ervaringen, niet om een meting bij HV Novitas.";
     }
     [
       ["heroKicker","heroKicker"],["heroTitle","heroTitle"],["heroLead","heroLead"],["heroNoteTitle","heroNoteTitle"],["heroNoteText","heroNoteText"],
