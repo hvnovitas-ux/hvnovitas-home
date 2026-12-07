@@ -317,13 +317,15 @@
     Object.entries(previousDefaults).forEach(([key, oldValue]) => {
       if (s[key] === oldValue) s[key] = currentDefaults[key];
     });
-    const brandedResearchBody = "Sporten in een groep doet meer dan je conditie aanspreken. Het biedt structuur, plezier en contact met anderen. Deelnemers aan " + "Old" + "Stars geven aan dat ze door samen sporten nieuwe mensen ontmoeten en zich meer verbonden voelen.\n\nOok bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.";
-    if (s.healthBody === brandedResearchBody) s.healthBody = currentDefaults.healthBody;
+    const previousGenericResearchBody = "Sporten in een groep doet meer dan je conditie aanspreken. Het biedt structuur, plezier en contact met anderen. Deelnemers geven aan dat ze door samen sporten nieuwe mensen ontmoeten en zich meer verbonden voelen.\n\nOok bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.";
+    if (s.healthBody === previousGenericResearchBody) s.healthBody = currentDefaults.healthBody;
     if (s.healthBody === currentDefaults.healthBody || s.healthBody === "Uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen blijkt dat samen sporten veel meer kan opleveren dan alleen bewegen. 94% deed nieuwe contacten op, 85% heeft meer plezier in bewegen, 84% ervaart een betere conditie en 69% voelt zich meer onderdeel van de groep.\n\nDat is ook wat we bij HV Novitas belangrijk vinden: lekker handballen, bewegen en samen plezier maken. Beginners en oud-handballers doen mee op hun eigen niveau. Geen competitie of prestatiedruk, maar leuke oefeningen, samen spelen en vooral veel lol." ||
         (s.healthBody && s.healthBody.startsWith("Uit landelijk onderzoek onder 492 deelnemers aan beweeggroepen blijkt"))) {
       s.healthBody = "Uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen blijkt dat samen sporten meer oplevert dan alleen bewegen. Deelnemers noemen vooral nieuwe contacten, meer plezier in bewegen, een betere conditie en het gevoel erbij te horen.\n\nDat is ook wat we bij HV Novitas belangrijk vinden: lekker handballen, bewegen en samen plezier maken. Beginners en oud-handballers doen mee op hun eigen niveau. Geen competitie of prestatiedruk, maar leuke oefeningen, samen spelen en vooral veel lol.";
     }
-    if (s.healthSourceNote && (s.healthSourceNote === "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar. De cijfers geven hun ervaringen weer; het zijn geen onderzoeksresultaten van HV Novitas." || s.healthSourceNote === "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. De percentages geven de ervaringen van deze deelnemers weer en zijn geen onderzoeksresultaten van HV Novitas." || s.healthSourceNote.startsWith("De impactmeting is ingevuld door 492 "))) {
+    if (s.healthSourceNote && (s.healthSourceNote.includes("De gemiddelde leeftijd was") ||
+        s.healthSourceNote.includes("respondenten beoefende handbal") ||
+        s.healthSourceNote.startsWith("De impactmeting is ingevuld door 492 "))) {
       s.healthSourceNote = "De cijfers komen uit landelijk onderzoek onder 492 deelnemers aan verschillende sport- en beweeggroepen. Het gaat om hun eigen ervaringen, niet om een meting bij HV Novitas.";
     }
     [
