@@ -40,6 +40,13 @@
     .rec-copy-panel{max-width:930px;margin:0 auto;background:#fff;border:1px solid #e8e9ec;border-radius:18px;padding:clamp(23px,4vw,38px);box-shadow:0 12px 30px #18191b0a}
     .rec-copy-panel p{color:#50545b;line-height:1.8;font-size:1rem}
     .rec-copy-panel p:last-child{margin-bottom:0}
+    .rec-impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+    .rec-impact-card{background:#fff;border:1px solid #e8e9ec;border-top:4px solid var(--orange);border-radius:14px;padding:20px 17px;box-shadow:0 8px 22px #18191b08}
+    .rec-impact-card strong{display:block;color:#c94f00;font-size:clamp(2rem,4vw,2.8rem);line-height:1;font-weight:950;margin-bottom:9px}
+    .rec-impact-card span{display:block;color:#454950;font-size:.92rem;line-height:1.5;font-weight:750}
+    .rec-impact-note{margin:18px 0 0;color:#62666d;font-size:.84rem;line-height:1.65}
+    .rec-source-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
+    .rec-source-links a{color:#a94300;font-weight:850;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
     .rec-experts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .rec-expert{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid #e8e9ec;border-radius:16px;padding:18px;box-shadow:0 8px 24px #18191b09}
     .rec-expert img{width:130px;height:130px;object-fit:cover;border-radius:12px;background:#f0f0f0}
@@ -113,28 +120,28 @@
     </div>
   </section>
 
-  <section class="rec-section rec-section--soft">
+  <section class="rec-section rec-section--soft" id="gezond-bewegen">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label" id="healthKicker">GEZOND BEWEGEN</p>
-        <h2 id="healthTitle">Waarom blijven sporten belangrijk is</h2>
-        <p id="healthIntro">We willen op deze pagina betrouwbare informatie delen over bewegen en gezondheid. Daarom geven we deskundigen de ruimte om hun kennis en ervaring te delen.</p>
+        <p class="section-label">GEZOND BEWEGEN</p>
+        <h2>Waarom samen blijven sporten belangrijk is</h2>
+        <p>Sporten is meer dan bewegen alleen. Het kan ook zorgen voor plezier, sociale contacten en het gevoel ergens bij te horen.</p>
       </div>
-      <div class="rec-copy-panel" id="healthBody">
-        <p>Bewegen is belangrijk in iedere levensfase. Hoe je verantwoord actief blijft, verschilt per persoon. Op deze pagina verzamelen we informatie en inzichten van deskundigen, zodat bezoekers zich goed kunnen informeren.</p>
-        <p>HV Novitas deelt vanuit de liefde voor handbal de uitnodiging om in beweging te blijven. Voor persoonlijk medisch advies kun je terecht bij je huisarts of een andere zorgprofessional.</p>
+      <div class="rec-copy-panel">
+        <p>Het Nationaal Ouderenfonds onderzoekt ieder jaar wat deelname aan OldStars voor mensen betekent. In de impactmeting van 2025 zien we dat deelnemers niet alleen plezier beleven aan bewegen, maar ook nieuwe contacten opdoen en zich fitter voelen.</p>
+        <div class="rec-impact-grid" aria-label="Resultaten impactmeting OldStars 2025">
+          <div class="rec-impact-card"><strong>94%</strong><span>doet nieuwe sociale contacten op</span></div>
+          <div class="rec-impact-card"><strong>85%</strong><span>heeft meer plezier in bewegen</span></div>
+          <div class="rec-impact-card"><strong>84%</strong><span>ervaart een verbeterde conditie</span></div>
+          <div class="rec-impact-card"><strong>69%</strong><span>heeft meer het gevoel erbij te horen</span></div>
+        </div>
+        <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
+        <p class="rec-impact-note">De impactmeting is ingevuld door 492 OldStars-deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. Dit zijn landelijke ervaringen van OldStars-deelnemers en geen onderzoeksresultaten van HV Novitas. OldStars Sport zelf is bedoeld voor thuiswonende, zelfredzame senioren van 65 jaar en ouder.</p>
+        <div class="rec-source-links">
+          <a href="https://ouderenfonds.nl/app/uploads/2026/03/2025_Oldstars_Impactmeting.pdf" target="_blank" rel="noopener">Bekijk de impactmeting OldStars 2025</a>
+          <a href="https://www.kenniscentrumsportenbewegen.nl/interventies/interventie/oldstars-sport/" target="_blank" rel="noopener">Meer over OldStars Sport</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="rec-section" id="deskundigen">
-    <div class="content-wide">
-      <div class="rec-heading">
-        <p class="section-label" id="expertsKicker">KENNIS EN ERVARING</p>
-        <h2 id="expertsTitle">Deskundigen aan het woord</h2>
-        <p id="expertsIntro">Fysiotherapeuten, beweegdeskundigen en andere professionals delen hier hun kennis over bewegen, gezondheid en actief blijven.</p>
-      </div>
-      <div class="rec-experts" id="expertsGrid"><div class="rec-empty">De eerste deskundigenverhalen verschijnen hier binnenkort.</div></div>
     </div>
   </section>
 
@@ -248,24 +255,13 @@
     [
       ["heroKicker","heroKicker"],["heroTitle","heroTitle"],["heroLead","heroLead"],["heroNoteTitle","heroNoteTitle"],["heroNoteText","heroNoteText"],
       ["introKicker","introKicker"],["introTitle","introTitle"],["introText","introText"],["reason1Title","reason1Title"],["reason1Text","reason1Text"],["reason2Title","reason2Title"],["reason2Text","reason2Text"],["reason3Title","reason3Title"],["reason3Text","reason3Text"],
-      ["healthKicker","healthKicker"],["healthTitle","healthTitle"],["healthIntro","healthIntro"],
-      ["expertsKicker","expertsKicker"],["expertsTitle","expertsTitle"],["expertsIntro","expertsIntro"],
       ["teamKicker","teamKicker"],["teamTitle","teamTitle"],["teamIntro","teamIntro"],
       ["mediaKicker","mediaKicker"],["mediaTitle","mediaTitle"],["mediaIntro","mediaIntro"],["storiesKicker","storiesKicker"],["storiesTitle","storiesTitle"],["storiesIntro","storiesIntro"],
       ["ctaTitle","ctaTitle"],["ctaText","ctaText"],["ctaLinkText","ctaLinkText"]
     ].forEach(([key,id]) => setText(id, s[key]));
-    setRichText("healthBody", s.healthBody);
     setRichText("teamBody", s.teamBody);
     if (s.ctaLink) document.getElementById("ctaLink").href = s.ctaLink;
     if (s.ctaLinkText) document.getElementById("ctaLink").textContent = s.ctaLinkText;
-
-    const experts = sorted(data.experts);
-    document.getElementById("expertsGrid").innerHTML = experts.length ? experts.map(item => `
-      <article class="rec-expert">
-        ${item.imageUrl ? `<img src="${esc(item.imageUrl)}" alt="${esc(item.name || item.title)}" loading="lazy">` : ""}
-        <div><h3>${esc(item.title || item.name || "Deskundige")}</h3><div class="role">${esc(item.role || "")}</div><p>${esc(item.intro || "")}</p></div>
-        ${item.detail ? `<details><summary>Lees verder</summary>${esc(item.detail).replace(/\n/g,"<br>")}</details>` : ""}
-      </article>`).join("") : '<div class="rec-empty">De eerste deskundigenverhalen verschijnen hier binnenkort.</div>';
 
     const media = sorted(data.media);
     document.getElementById("mediaGrid").innerHTML = media.length ? media.map(item => {
