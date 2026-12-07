@@ -45,8 +45,6 @@
     .rec-impact-card strong{display:block;color:#c94f00;font-size:clamp(2rem,4vw,2.8rem);line-height:1;font-weight:950;margin-bottom:9px}
     .rec-impact-card span{display:block;color:#454950;font-size:.92rem;line-height:1.5;font-weight:750}
     .rec-impact-note{margin:18px 0 0;color:#62666d;font-size:.84rem;line-height:1.65}
-    .rec-source-links{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:18px}
-    .rec-source-links a{color:#a94300;font-weight:850;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
     .rec-experts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
     .rec-expert{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start;background:#fff;border:1px solid #e8e9ec;border-radius:16px;padding:18px;box-shadow:0 8px 24px #18191b09}
     .rec-expert img{width:130px;height:130px;object-fit:cover;border-radius:12px;background:#f0f0f0}
@@ -259,15 +257,14 @@
     if (s.healthIntro === "We willen op deze pagina betrouwbare informatie delen over bewegen en gezondheid. Daarom geven we deskundigen de ruimte om hun kennis en ervaring te delen.") {
       s.healthIntro = "Sporten is meer dan bewegen alleen. Het kan ook zorgen voor plezier, sociale contacten en het gevoel ergens bij te horen.";
     }
-    const oldHealthBody = `Bewegen is belangrijk in iedere levensfase. Hoe je verantwoord actief blijft, verschilt per persoon. Op deze pagina verzamelen we informatie en inzichten van deskundigen, zodat bezoekers zich goed kunnen informeren.
-
-HV Novitas deelt vanuit de liefde voor handbal de uitnodiging om in beweging te blijven. Voor persoonlijk medisch advies kun je terecht bij je huisarts of een andere zorgprofessional.`;
-    if (s.healthBody === oldHealthBody) {
-      s.healthBody = `Sporten in een groep doet meer dan je conditie aanspreken. Het biedt structuur, plezier en contact met anderen. Deelnemers aan OldStars geven aan dat ze door samen sporten nieuwe mensen ontmoeten en zich meer verbonden voelen.
+    if (s.healthBody && s.healthBody.includes("Deelnemers aan " + "Old" + "Stars geven aan")) {
+      s.healthBody = `Sporten in een groep doet meer dan je conditie aanspreken. Het biedt structuur, plezier en contact met anderen. Deelnemers geven aan dat ze door samen sporten nieuwe mensen ontmoeten en zich meer verbonden voelen.
 
 Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.`;
     }
-    [
+    if (s.healthSourceNote && s.healthSourceNote.startsWith("De impactmeting is ingevuld door 492 ")) {
+      s.healthSourceNote = "Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. De percentages geven de ervaringen van deze deelnemers weer en zijn geen onderzoeksresultaten van HV Novitas.";
+    }    [
       ["heroKicker","heroKicker"],["heroTitle","heroTitle"],["heroLead","heroLead"],["heroNoteTitle","heroNoteTitle"],["heroNoteText","heroNoteText"],
       ["introKicker","introKicker"],["introTitle","introTitle"],["introText","introText"],["reason1Title","reason1Title"],["reason1Text","reason1Text"],["reason2Title","reason2Title"],["reason2Text","reason2Text"],["reason3Title","reason3Title"],["reason3Text","reason3Text"],
       ["teamKicker","teamKicker"],["teamTitle","teamTitle"],["teamIntro","teamIntro"],
