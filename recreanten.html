@@ -33,15 +33,16 @@
     .rec-heading h2{margin:0 0 13px;color:#171717;font-size:clamp(2rem,4vw,3.2rem);line-height:1.02}
     .rec-heading p{margin:0;color:#5e6268;font-size:1.02rem;line-height:1.75}
     .rec-reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-    .rec-reason{background:#fff;border:1px solid #e8e9ec;border-radius:15px;padding:23px;box-shadow:0 9px 22px #18191b09}
-    .rec-reason-mark{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:12px;background:#fff0e6;color:#c94f00;font-size:1.1rem;font-weight:950}
+    .rec-reason{background:#fff;border:1px solid #ece1d8;border-top:4px solid var(--orange);border-radius:16px;padding:25px;box-shadow:0 9px 22px #18191b09;transition:transform .18s ease,box-shadow .18s ease}
+    .rec-reason:hover{transform:translateY(-4px);box-shadow:0 14px 28px #18191b12}
+    .rec-reason-mark{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:50%;background:#fff0e6;color:#c94f00;font-size:1.1rem;font-weight:950}
     .rec-reason h3{margin:0 0 8px;font-size:1.12rem;color:#202124}
     .rec-reason p{margin:0;color:#62666d;line-height:1.65;font-size:.94rem}
     .rec-copy-panel{max-width:930px;margin:0 auto;background:#fff;border:1px solid #e8e9ec;border-radius:18px;padding:clamp(23px,4vw,38px);box-shadow:0 12px 30px #18191b0a}
     .rec-copy-panel p{color:#50545b;line-height:1.8;font-size:1rem}
     .rec-copy-panel p:last-child{margin-bottom:0}
     .rec-impact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
-    .rec-impact-card{background:#fff;border:1px solid #e8e9ec;border-top:4px solid var(--orange);border-radius:14px;padding:20px 17px;box-shadow:0 8px 22px #18191b08}
+    .rec-impact-card{background:#fffaf6;border:1px solid #f1dfd1;border-top:4px solid var(--orange);border-radius:14px;padding:20px 17px;box-shadow:0 8px 22px #18191b08}
     .rec-impact-card strong{display:block;color:#c94f00;font-size:clamp(2rem,4vw,2.8rem);line-height:1;font-weight:950;margin-bottom:9px}
     .rec-impact-card span{display:block;color:#454950;font-size:.92rem;line-height:1.5;font-weight:750}
     .rec-impact-note{margin:18px 0 0;color:#62666d;font-size:.84rem;line-height:1.65}
@@ -93,11 +94,11 @@
     <div>
       <p class="rec-kicker" id="heroKicker">RECREATIEF HANDBAL BIJ HV NOVITAS</p>
       <h1 id="heroTitle">WAAROM STOPPEN <span>MET WAT JE HET LIEFSTE DOET?</span></h1>
-      <p class="rec-hero-lead" id="heroLead">Je hoeft niet meer in competitie te spelen om te blijven handballen. Blijf bewegen, ontmoet anderen en houd plezier in de sport.</p>
+      <p class="rec-hero-lead" id="heroLead">Gewoon lekker bewegen, samen lachen en met een bal in je handen staan. Of je nu vroeger hebt gehandbald of het juist wilt proberen: je bent welkom.</p>
     </div>
     <aside class="rec-hero-note">
-      <strong id="heroNoteTitle">Handbal blijft leuk!</strong>
-      <p id="heroNoteText">Bij HV Novitas kun je ook zonder wedstrijddruk blijven trainen. Oud-handballers en beginners zijn welkom.</p>
+      <strong id="heroNoteTitle">Geen wedstrijd? Geen probleem!</strong>
+      <p id="heroNoteText">Wel lekker gooien, vangen, bewegen en samen plezier maken. Iedereen doet mee op zijn of haar eigen niveau.</p>
     </aside>
   </div>
 </section>
@@ -106,37 +107,14 @@
   <section class="rec-section">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label" id="introKicker">MEER DAN WEDSTRIJDEN</p>
-        <h2 id="introTitle">Blijf bewegen met de sport die je graag doet</h2>
-        <p id="introText">Handbal hoeft niet te eindigen bij je laatste competitiewedstrijd. Recreatief handbal biedt ruimte om op een ontspannen manier actief te blijven, samen te sporten en plezier te hebben.</p>
+        <p class="section-label" id="introKicker">GEWOON LEKKER HANDBALLEN</p>
+        <h2 id="introTitle">Samen sporten, samen plezier</h2>
+        <p id="introText">Geen competitie en geen prestatiedruk. Wel een bal, leuke oefeningen, samen spelen en vooral veel plezier. Of je nu opnieuw begint of handbal voor het eerst ontdekt: je hoort erbij.</p>
       </div>
       <div class="rec-reasons" id="reasonsGrid">
-        <article class="rec-reason"><span class="rec-reason-mark">01</span><h3 id="reason1Title">Blijf in beweging</h3><p id="reason1Text">Handbal brengt je in beweging en daagt je uit om actief bezig te blijven.</p></article>
-        <article class="rec-reason"><span class="rec-reason-mark">02</span><h3 id="reason2Title">Blijf mensen ontmoeten</h3><p id="reason2Text">Samen sporten betekent samen lachen, contact houden en ergens bij horen.</p></article>
-        <article class="rec-reason"><span class="rec-reason-mark">03</span><h3 id="reason3Title">Blijf handballen</h3><p id="reason3Text">Geen competitieverplichting, maar wel de bal, het samenspel en het plezier.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="rec-section rec-section--soft" id="gezond-bewegen">
-    <div class="content-wide">
-      <div class="rec-heading">
-        <p class="section-label" id="healthKicker">GEZOND BEWEGEN</p>
-        <h2 id="healthTitle">Waarom samen blijven sporten belangrijk is</h2>
-        <p id="healthIntro">Sporten is meer dan bewegen alleen. Het kan ook zorgen voor plezier, sociale contacten en het gevoel ergens bij te horen.</p>
-      </div>
-      <div class="rec-copy-panel">
-        <div id="healthBody">
-          <p>Uit landelijk onderzoek onder deelnemers aan beweeggroepen blijkt dat samen sporten meer kan opleveren dan alleen lichamelijke activiteit. Deelnemers noemen onder meer nieuwe sociale contacten, meer plezier in bewegen en een verbeterde conditie.</p>
-          <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
-        </div>
-        <div class="rec-impact-grid" aria-label="Resultaten uit landelijk onderzoek naar samen sporten">
-          <div class="rec-impact-card"><strong id="impactContactsValue">94%</strong><span id="impactContactsLabel">doet nieuwe sociale contacten op</span></div>
-          <div class="rec-impact-card"><strong id="impactPleasureValue">85%</strong><span id="impactPleasureLabel">heeft meer plezier in bewegen</span></div>
-          <div class="rec-impact-card"><strong id="impactFitnessValue">84%</strong><span id="impactFitnessLabel">ervaart een verbeterde conditie</span></div>
-          <div class="rec-impact-card"><strong id="impactBelongingValue">69%</strong><span id="impactBelongingLabel">heeft meer het gevoel erbij te horen</span></div>
-        </div>
-        <p class="rec-impact-note" id="healthSourceNote">Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. De percentages geven de ervaringen van deze deelnemers weer en zijn geen onderzoeksresultaten van HV Novitas.</p>
+        <article class="rec-reason"><span class="rec-reason-mark">01</span><h3 id="reason1Title">Lekker in beweging</h3><p id="reason1Text">We doen oefeningen met de bal, werken aan techniek en zijn lekker actief bezig.</p></article>
+        <article class="rec-reason"><span class="rec-reason-mark">02</span><h3 id="reason2Title">Samen is leuker</h3><p id="reason2Text">Je leert elkaar kennen, moedigt elkaar aan en lacht samen om een mooie actie of een misser.</p></article>
+        <article class="rec-reason"><span class="rec-reason-mark">03</span><h3 id="reason3Title">Iedereen kan meedoen</h3><p id="reason3Text">Beginner of oud-handballer: je doet mee op je eigen niveau. Wedstrijden zijn niet nodig.</p></article>
       </div>
     </div>
   </section>
@@ -144,13 +122,13 @@
   <section class="rec-section rec-section--soft" id="ons-team">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label" id="teamKicker">RECREANTEN BIJ NOVITAS</p>
-        <h2 id="teamTitle">Maar wat doen jullie dan?</h2>
-        <p id="teamIntro">Een heel begrijpelijke vraag. Daarom laten we graag zien hoe onze trainingen eruitzien.</p>
+        <p class="section-label" id="teamKicker">ZO GAAT HET BIJ ONS</p>
+        <h2 id="teamTitle">Wat doen we tijdens de training?</h2>
+        <p id="teamIntro">Geen training is precies hetzelfde. We oefenen, proberen uit en spelen samen. En ondertussen hebben we vooral veel plezier.</p>
       </div>
       <div class="rec-copy-panel" id="teamBody">
-        <p>We trainen op een ontspannen manier met de handbal als uitgangspunt. Er is aandacht voor bewegen, balvaardigheid, samenspel en afronden op doel. Iedereen doet mee op zijn of haar eigen niveau.</p>
-        <p>Je hoeft geen oud-handballer te zijn en je hoeft niet aan wedstrijden mee te doen. Het gaat om actief bezig zijn en plezier hebben in handbal.</p>
+        <p>We doen allerlei oefeningen met de bal: passen en vangen, voetenwerk, schieten op doel en kleine spelvormen. Soms gaat het meteen goed, soms moet je even oefenen. Dat hoort erbij!</p>
+        <p>Je hoeft niets perfect te kunnen. We helpen elkaar, lachen samen en doen mee op ons eigen niveau. Het gaat niet om winnen of de beste zijn, maar om lekker handballen en plezier maken.</p>
       </div>
     </div>
   </section>
@@ -158,9 +136,9 @@
   <section class="rec-section" id="in-beeld">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label" id="mediaKicker">KIJK MEE</p>
-        <h2 id="mediaTitle">Recreatief handbal in beeld</h2>
-        <p id="mediaIntro">Foto's en video's laten beter dan woorden zien wat we samen doen en hoeveel plezier handbal kan geven.</p>
+        <p class="section-label" id="mediaKicker">KIJK MAAR MEE</p>
+        <h2 id="mediaTitle">Zo ziet recreatief handbal eruit</h2>
+        <p id="mediaIntro">Een paar beelden zeggen meer dan duizend woorden. Dit is recreatief handbal bij HV Novitas!</p>
       </div>
       <div class="rec-media-grid" id="mediaGrid"><div class="rec-empty">Foto's en video's van onze trainingen verschijnen hier binnenkort.</div></div>
     </div>
@@ -169,18 +147,41 @@
   <section class="rec-section rec-section--soft" id="ervaringen">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label" id="storiesKicker">VERHALEN UIT DE GROEP</p>
-        <h2 id="storiesTitle">Handbalplezier opnieuw ontdekt</h2>
-        <p id="storiesIntro">Iedereen heeft zijn eigen reden om te blijven of opnieuw te gaan handballen.</p>
+        <p class="section-label" id="storiesKicker">ZIJ DOEN AL MEE</p>
+        <h2 id="storiesTitle">Waarom zij graag komen handballen</h2>
+        <p id="storiesIntro">Beginners en oud-handballers vertellen wat ze leuk vinden aan ons recreantenteam. Hun verhalen lees je hier.</p>
       </div>
       <div class="rec-stories" id="storiesGrid"><div class="rec-empty">De eerste ervaringen van onze recreanten verschijnen hier binnenkort.</div></div>
     </div>
   </section>
 
+  <section class="rec-section rec-section--soft" id="gezond-bewegen">
+    <div class="content-wide">
+      <div class="rec-heading">
+        <p class="section-label" id="healthKicker">LEKKER BEZIG, GOED BEZIG</p>
+        <h2 id="healthTitle">Samen sporten doet je goed</h2>
+        <p id="healthIntro">We merken het zelf tijdens de training: bewegen is leuker samen. En ook landelijk onderzoek laat zien wat samen sporten kan opleveren.</p>
+      </div>
+      <div class="rec-copy-panel">
+        <div id="healthBody">
+          <p>Uit landelijk onderzoek onder 492 deelnemers aan beweeggroepen blijkt dat samen sporten meer kan opleveren dan alleen lichamelijke activiteit. Deelnemers ervaren onder andere nieuwe contacten, meer plezier in bewegen en een betere conditie.</p>
+          <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
+        </div>
+        <div class="rec-impact-grid" aria-label="Resultaten uit landelijk onderzoek naar samen sporten">
+          <div class="rec-impact-card"><strong id="impactContactsValue">94%</strong><span id="impactContactsLabel">doet nieuwe sociale contacten op</span></div>
+          <div class="rec-impact-card"><strong id="impactPleasureValue">85%</strong><span id="impactPleasureLabel">heeft meer plezier in bewegen</span></div>
+          <div class="rec-impact-card"><strong id="impactFitnessValue">84%</strong><span id="impactFitnessLabel">ervaart een verbeterde conditie</span></div>
+          <div class="rec-impact-card"><strong id="impactBelongingValue">69%</strong><span id="impactBelongingLabel">heeft meer het gevoel erbij te horen</span></div>
+        </div>
+        <p class="rec-impact-note" id="healthSourceNote">Het onderzoek is ingevuld door 492 deelnemers. De gemiddelde leeftijd was 70 jaar. De cijfers geven hun ervaringen weer; het zijn geen onderzoeksresultaten van HV Novitas.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="rec-cta">
     <div class="content-wide rec-cta-inner">
-      <div><h2 id="ctaTitle">Zin om weer te gaan handballen?</h2><p id="ctaText">Wil je weten of recreatief handbal bij je past? Neem vrijblijvend contact op met HV Novitas. We vertellen je graag meer.</p></div>
-      <a id="ctaLink" href="https://www.hvnovitas.nl/proeftrainingen.html">Plan een proeftraining <span aria-hidden="true">→</span></a>
+      <div><h2 id="ctaTitle">Kom het gewoon eens proberen!</h2><p id="ctaText">Nieuwsgierig geworden? Kom vrijblijvend een keer meedoen en ontdek zelf hoe leuk recreatief handbal kan zijn.</p></div>
+      <a id="ctaLink" href="https://www.hvnovitas.nl/proeftrainingen.html">Doe een proeftraining mee <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
