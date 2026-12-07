@@ -123,20 +123,22 @@
   <section class="rec-section rec-section--soft" id="gezond-bewegen">
     <div class="content-wide">
       <div class="rec-heading">
-        <p class="section-label">GEZOND BEWEGEN</p>
-        <h2>Waarom samen blijven sporten belangrijk is</h2>
-        <p>Sporten is meer dan bewegen alleen. Het kan ook zorgen voor plezier, sociale contacten en het gevoel ergens bij te horen.</p>
+        <p class="section-label" id="healthKicker">GEZOND BEWEGEN</p>
+        <h2 id="healthTitle">Waarom samen blijven sporten belangrijk is</h2>
+        <p id="healthIntro">Sporten is meer dan bewegen alleen. Het kan ook zorgen voor plezier, sociale contacten en het gevoel ergens bij te horen.</p>
       </div>
       <div class="rec-copy-panel">
-        <p>Het Nationaal Ouderenfonds onderzoekt ieder jaar wat deelname aan OldStars voor mensen betekent. In de impactmeting van 2025 zien we dat deelnemers niet alleen plezier beleven aan bewegen, maar ook nieuwe contacten opdoen en zich fitter voelen.</p>
-        <div class="rec-impact-grid" aria-label="Resultaten impactmeting OldStars 2025">
-          <div class="rec-impact-card"><strong>94%</strong><span>doet nieuwe sociale contacten op</span></div>
-          <div class="rec-impact-card"><strong>85%</strong><span>heeft meer plezier in bewegen</span></div>
-          <div class="rec-impact-card"><strong>84%</strong><span>ervaart een verbeterde conditie</span></div>
-          <div class="rec-impact-card"><strong>69%</strong><span>heeft meer het gevoel erbij te horen</span></div>
+        <div id="healthBody">
+          <p>De impactmeting van OldStars 2025 laat zien wat samen sporten voor deelnemers kan betekenen. Naast bewegen noemen deelnemers ook plezier, sociale contacten en het gevoel ergens bij te horen.</p>
+          <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
         </div>
-        <p>Ook bij HV Novitas geloven we dat handbal niet hoeft te stoppen zodra competitie niet meer past. In ons recreantenteam draait het om samen bewegen, plezier maken en contact houden. Je doet mee op je eigen niveau, zonder wedstrijddruk.</p>
-        <p class="rec-impact-note">De impactmeting is ingevuld door 492 OldStars-deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. Dit zijn landelijke ervaringen van OldStars-deelnemers en geen onderzoeksresultaten van HV Novitas. OldStars Sport zelf is bedoeld voor thuiswonende, zelfredzame senioren van 65 jaar en ouder.</p>
+        <div class="rec-impact-grid" aria-label="Resultaten impactmeting OldStars 2025">
+          <div class="rec-impact-card"><strong id="impactContactsValue">94%</strong><span id="impactContactsLabel">doet nieuwe sociale contacten op</span></div>
+          <div class="rec-impact-card"><strong id="impactPleasureValue">85%</strong><span id="impactPleasureLabel">heeft meer plezier in bewegen</span></div>
+          <div class="rec-impact-card"><strong id="impactFitnessValue">84%</strong><span id="impactFitnessLabel">ervaart een verbeterde conditie</span></div>
+          <div class="rec-impact-card"><strong id="impactBelongingValue">69%</strong><span id="impactBelongingLabel">heeft meer het gevoel erbij te horen</span></div>
+        </div>
+        <p class="rec-impact-note" id="healthSourceNote">De impactmeting is ingevuld door 492 OldStars-deelnemers. De gemiddelde leeftijd was 70 jaar; 4% van de respondenten beoefende handbal. Dit zijn landelijke ervaringen van OldStars-deelnemers en geen onderzoeksresultaten van HV Novitas. OldStars Sport zelf is bedoeld voor thuiswonende, zelfredzame senioren van 65 jaar en ouder.</p>
         <div class="rec-source-links">
           <a href="https://ouderenfonds.nl/app/uploads/2026/03/2025_Oldstars_Impactmeting.pdf" target="_blank" rel="noopener">Bekijk de impactmeting OldStars 2025</a>
           <a href="https://www.kenniscentrumsportenbewegen.nl/interventies/interventie/oldstars-sport/" target="_blank" rel="noopener">Meer over OldStars Sport</a>
@@ -256,9 +258,16 @@
       ["heroKicker","heroKicker"],["heroTitle","heroTitle"],["heroLead","heroLead"],["heroNoteTitle","heroNoteTitle"],["heroNoteText","heroNoteText"],
       ["introKicker","introKicker"],["introTitle","introTitle"],["introText","introText"],["reason1Title","reason1Title"],["reason1Text","reason1Text"],["reason2Title","reason2Title"],["reason2Text","reason2Text"],["reason3Title","reason3Title"],["reason3Text","reason3Text"],
       ["teamKicker","teamKicker"],["teamTitle","teamTitle"],["teamIntro","teamIntro"],
+      ["healthKicker","healthKicker"],["healthTitle","healthTitle"],["healthIntro","healthIntro"],
+      ["impactContactsValue","impactContactsValue"],["impactContactsLabel","impactContactsLabel"],
+      ["impactPleasureValue","impactPleasureValue"],["impactPleasureLabel","impactPleasureLabel"],
+      ["impactFitnessValue","impactFitnessValue"],["impactFitnessLabel","impactFitnessLabel"],
+      ["impactBelongingValue","impactBelongingValue"],["impactBelongingLabel","impactBelongingLabel"],["healthSourceNote","healthSourceNote"],
       ["mediaKicker","mediaKicker"],["mediaTitle","mediaTitle"],["mediaIntro","mediaIntro"],["storiesKicker","storiesKicker"],["storiesTitle","storiesTitle"],["storiesIntro","storiesIntro"],
       ["ctaTitle","ctaTitle"],["ctaText","ctaText"],["ctaLinkText","ctaLinkText"]
     ].forEach(([key,id]) => setText(id, s[key]));
+    setRichText("healthBody", s.healthBody);
+    setText("healthSourceNote", s.healthSourceNote);
     setRichText("teamBody", s.teamBody);
     if (s.ctaLink) document.getElementById("ctaLink").href = s.ctaLink;
     if (s.ctaLinkText) document.getElementById("ctaLink").textContent = s.ctaLinkText;
