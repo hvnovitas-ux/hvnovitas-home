@@ -251,6 +251,18 @@
     const data = snapshot.val() || {};
     const s = { ...(data.settings || {}) };
 
+    // Verwijder de oude formele toelichting uit eerder opgeslagen CMS-teksten.
+    const oldIntroText = "HV Novitas deelt vanuit de liefde voor handbal de uitnodiging om in beweging te blijven.";
+    const oldMedicalText = "Voor persoonlijk medisch advies kun je terecht bij je huisarts of een andere zorgprofessional.";
+    const welcomingText = "Bij HV Novitas draait het om lekker handballen, samen bewegen en plezier maken. Of je nu beginner bent of na jaren de bal weer oppakt: je bent welkom!";
+    Object.entries(s).forEach(([key, value]) => {
+      if (typeof value !== "string") return;
+      const cleaned = value.split(oldIntroText).join(welcomingText)
+        .split(oldMedicalText).join("")
+        .replace(/\\n{3,}/g, "\\n\\n").trim();
+      if (cleaned !== value) s[key] = cleaned;
+    });
+
     // Toon de nieuwe teksten ook meteen wanneer Firebase nog de vorige standaardteksten bevat.
     const previousDefaults = {
   "heroLead": "Je hoeft niet meer in competitie te spelen om te blijven handballen. Blijf bewegen, ontmoet anderen en houd plezier in de sport.",
