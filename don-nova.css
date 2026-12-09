@@ -63,10 +63,10 @@ body.dn-playlist-modal-open{overflow:hidden}
 
 .dn-copy{min-width:0}
 .dn-label{display:inline-block;margin-bottom:12px;color:var(--orange);font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-.dn-copy h2{margin:0 0 18px;font-size:clamp(2rem,3.3vw,3.2rem);line-height:1.02;letter-spacing:-.035em}
+.dn-copy h1,.dn-copy h2{margin:0 0 18px;font-size:clamp(2rem,3.3vw,3.2rem);line-height:1.02;letter-spacing:-.035em}
 .dn-copy p{margin:0;font-size:1.08rem;line-height:1.7}
 .dn-dark .dn-copy p{color:#ececec}
-.dn-dark .dn-copy h2{color:#fff}
+.dn-dark .dn-copy h1,.dn-dark .dn-copy h2{color:#fff}
 
 .dn-strip-wrap{border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.08)}
 .dn-strip-wrap img{display:block;width:100%;height:auto}
@@ -100,7 +100,7 @@ body.dn-playlist-modal-open{overflow:hidden}
   .dn-section{padding:36px 0}
   .dn-strip-section{padding:20px 0}
   .dn-copy p{font-size:1rem}
-  .dn-copy h2{font-size:2rem}
+  .dn-copy h1,.dn-copy h2{font-size:2rem}
   .dn-reasons h2{font-size:1.9rem}
 }
 
