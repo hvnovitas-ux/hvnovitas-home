@@ -212,6 +212,7 @@ def render(record: dict, collection: str, record_id: str, canonical: str) -> str
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/analytics.js" defer></script>
 <title>%%PAGE_TITLE%%</title>
 <meta name="description" content="%%DESCRIPTION%%">
 <link rel="canonical" href="%%CANONICAL%%">
@@ -367,6 +368,7 @@ def build_highlights_archive() -> None:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/analytics.js" defer></script>
 <title>Verhalen en activiteiten | HV Novitas Hulst</title>
 <meta name="description" content="Bekijk de verhalen, activiteiten en hoogtepunten van HV Novitas. Van jeugdhandbal en toernooien tot recreatief handbal in Hulst en Zeeuws-Vlaanderen.">
 <link rel="canonical" href="https://www.hvnovitas.nl/highlights.html">
