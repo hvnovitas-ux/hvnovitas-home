@@ -162,11 +162,59 @@
 
 
 <section class="section sponsors-section">
+<div class="sponsor-snow" aria-hidden="true" hidden>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+<i></i>
+</div>
 <div class="content-wide">
 <p class="section-label">ONZE SPONSORS</p>
-<div class="sponsor-frame-wrap"><iframe class="sponsor-frame" src="https://hvnovitas-ux.github.io/hvnovitas-beheer/sponsors-view.html?v=20261214-classic-christmas1" title="Sponsors HV Novitas" loading="lazy"></iframe></div>
+<div class="sponsor-frame-wrap"><iframe class="sponsor-frame" src="https://hvnovitas-ux.github.io/hvnovitas-beheer/sponsors-view.html?v=20261214-snowglobe2" title="Sponsors HV Novitas" loading="lazy"></iframe></div>
 </div>
 </section>
+<script>
+(() => {
+  const section = document.querySelector(".sponsors-section");
+  const frame = section?.querySelector(".sponsor-frame");
+  const snow = section?.querySelector(".sponsor-snow");
+  if (!section || !frame || !snow) return;
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== "https://hvnovitas-ux.github.io") return;
+    if (event.source !== frame.contentWindow) return;
+    if (!event.data || event.data.type !== "hvnovitas-sponsor-holiday") return;
+
+    const enabled = event.data.enabled === true;
+    section.classList.toggle("is-holiday-snowing", enabled);
+    snow.hidden = !enabled;
+  });
+})();
+</script>
 
 <section class="section image-sections">
 <div class="content-wide">
