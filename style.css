@@ -2754,3 +2754,70 @@ body::after {
   }
   .quick-links a::before{width:18%}
 }
+
+
+/* Kerstsneeuw op alleen de donkere sponsorachtergrond; de witte logostrook blijft vrij. */
+.sponsor-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sponsor-snow[hidden] {
+  display: none !important;
+}
+
+.sponsor-snow i {
+  position: absolute;
+  top: -12px;
+  left: var(--snow-x, 50%);
+  width: var(--snow-size, 3px);
+  height: var(--snow-size, 3px);
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #e6edf2 58%, #b7c8d6 100%);
+  box-shadow: 0 0 5px rgba(220, 235, 248, .5);
+  animation: sponsorSnowFall var(--snow-duration, 13s) linear var(--snow-delay, 0s) infinite;
+}
+
+.sponsor-snow i:nth-child(1) { --snow-x:3%; --snow-size:2px; --snow-duration:12s; --snow-delay:-4s; }
+.sponsor-snow i:nth-child(2) { --snow-x:7%; --snow-size:3px; --snow-duration:15s; --snow-delay:-11s; }
+.sponsor-snow i:nth-child(3) { --snow-x:11%; --snow-size:2.5px; --snow-duration:17s; --snow-delay:-7s; }
+.sponsor-snow i:nth-child(4) { --snow-x:15%; --snow-size:4px; --snow-duration:13s; --snow-delay:-15s; }
+.sponsor-snow i:nth-child(5) { --snow-x:19%; --snow-size:2px; --snow-duration:19s; --snow-delay:-2s; }
+.sponsor-snow i:nth-child(6) { --snow-x:23%; --snow-size:3.5px; --snow-duration:14s; --snow-delay:-13s; }
+.sponsor-snow i:nth-child(7) { --snow-x:27%; --snow-size:2px; --snow-duration:16s; --snow-delay:-9s; }
+.sponsor-snow i:nth-child(8) { --snow-x:31%; --snow-size:3px; --snow-duration:11s; --snow-delay:-18s; }
+.sponsor-snow i:nth-child(9) { --snow-x:35%; --snow-size:2.5px; --snow-duration:18s; --snow-delay:-6s; }
+.sponsor-snow i:nth-child(10) { --snow-x:39%; --snow-size:4px; --snow-duration:14s; --snow-delay:-12s; }
+.sponsor-snow i:nth-child(11) { --snow-x:43%; --snow-size:2px; --snow-duration:20s; --snow-delay:-1s; }
+.sponsor-snow i:nth-child(12) { --snow-x:47%; --snow-size:3px; --snow-duration:13s; --snow-delay:-16s; }
+.sponsor-snow i:nth-child(13) { --snow-x:51%; --snow-size:2.5px; --snow-duration:17s; --snow-delay:-8s; }
+.sponsor-snow i:nth-child(14) { --snow-x:55%; --snow-size:3.5px; --snow-duration:15s; --snow-delay:-14s; }
+.sponsor-snow i:nth-child(15) { --snow-x:59%; --snow-size:2px; --snow-duration:12s; --snow-delay:-4s; }
+.sponsor-snow i:nth-child(16) { --snow-x:63%; --snow-size:3px; --snow-duration:15s; --snow-delay:-11s; }
+.sponsor-snow i:nth-child(17) { --snow-x:67%; --snow-size:2.5px; --snow-duration:17s; --snow-delay:-7s; }
+.sponsor-snow i:nth-child(18) { --snow-x:71%; --snow-size:4px; --snow-duration:13s; --snow-delay:-15s; }
+.sponsor-snow i:nth-child(19) { --snow-x:75%; --snow-size:2px; --snow-duration:19s; --snow-delay:-2s; }
+.sponsor-snow i:nth-child(20) { --snow-x:79%; --snow-size:3.5px; --snow-duration:14s; --snow-delay:-13s; }
+.sponsor-snow i:nth-child(21) { --snow-x:83%; --snow-size:2px; --snow-duration:16s; --snow-delay:-9s; }
+.sponsor-snow i:nth-child(22) { --snow-x:87%; --snow-size:3px; --snow-duration:11s; --snow-delay:-18s; }
+.sponsor-snow i:nth-child(23) { --snow-x:91%; --snow-size:2.5px; --snow-duration:18s; --snow-delay:-6s; }
+.sponsor-snow i:nth-child(24) { --snow-x:95%; --snow-size:4px; --snow-duration:14s; --snow-delay:-12s; }
+.sponsor-snow i:nth-child(25) { --snow-x:13%; --snow-size:2px; --snow-duration:20s; --snow-delay:-1s; }
+.sponsor-snow i:nth-child(26) { --snow-x:38%; --snow-size:3px; --snow-duration:13s; --snow-delay:-16s; }
+.sponsor-snow i:nth-child(27) { --snow-x:64%; --snow-size:2.5px; --snow-duration:17s; --snow-delay:-8s; }
+.sponsor-snow i:nth-child(28) { --snow-x:89%; --snow-size:3.5px; --snow-duration:15s; --snow-delay:-14s; }
+
+@keyframes sponsorSnowFall {
+  0% { transform: translate3d(0,-8px,0) rotate(0deg); opacity: 0; }
+  12% { opacity: .8; }
+  82% { opacity: .58; }
+  100% { transform: translate3d(15px,230px,0) rotate(70deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-snow i { animation: none; opacity: .45; top: 45%; }
+}
