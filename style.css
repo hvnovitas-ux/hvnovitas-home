@@ -2821,3 +2821,62 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .sponsor-snow i { animation: none; opacity: .45; top: 45%; }
 }
+
+
+/* Extra winterse aankleding rond de sponsorstrook. */
+.sponsors-section {
+  padding-bottom: 58px;
+}
+.sponsor-snow::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -2%;
+  right: -2%;
+  bottom: -2px;
+  height: 54px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 18% 72% at 8% 100%, #fff 0 58%, transparent 62%),
+    radial-gradient(ellipse 22% 78% at 30% 100%, #f8fbff 0 56%, transparent 61%),
+    radial-gradient(ellipse 20% 75% at 58% 100%, #fff 0 57%, transparent 62%),
+    radial-gradient(ellipse 24% 85% at 86% 100%, #f7fbff 0 56%, transparent 62%),
+    linear-gradient(to bottom, transparent 0 38%, rgba(255,255,255,.96) 88%);
+  filter: drop-shadow(0 -3px 7px rgba(220,235,248,.24));
+}
+.sponsor-snow::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64px 190px at -22px 100%, rgba(255,255,255,.98) 0 18%, rgba(232,241,248,.78) 42%, transparent 76%),
+    radial-gradient(ellipse 64px 190px at calc(100% + 22px) 100%, rgba(255,255,255,.98) 0 18%, rgba(232,241,248,.78) 42%, transparent 76%);
+}
+.sponsor-snow i:nth-child(29) { --snow-x:5%; --snow-size:4px; --snow-duration:10s; --snow-delay:-3s; }
+.sponsor-snow i:nth-child(30) { --snow-x:14%; --snow-size:3px; --snow-duration:12s; --snow-delay:-8s; }
+.sponsor-snow i:nth-child(31) { --snow-x:22%; --snow-size:5px; --snow-duration:9s; --snow-delay:-5s; }
+.sponsor-snow i:nth-child(32) { --snow-x:33%; --snow-size:3.5px; --snow-duration:11s; --snow-delay:-9s; }
+.sponsor-snow i:nth-child(33) { --snow-x:42%; --snow-size:4px; --snow-duration:13s; --snow-delay:-2s; }
+.sponsor-snow i:nth-child(34) { --snow-x:53%; --snow-size:3px; --snow-duration:10s; --snow-delay:-7s; }
+.sponsor-snow i:nth-child(35) { --snow-x:62%; --snow-size:5px; --snow-duration:12s; --snow-delay:-4s; }
+.sponsor-snow i:nth-child(36) { --snow-x:72%; --snow-size:3px; --snow-duration:9s; --snow-delay:-6s; }
+.sponsor-snow i:nth-child(37) { --snow-x:81%; --snow-size:4px; --snow-duration:11s; --snow-delay:-10s; }
+.sponsor-snow i:nth-child(38) { --snow-x:90%; --snow-size:3.5px; --snow-duration:13s; --snow-delay:-3s; }
+.sponsor-snow i:nth-child(39) { --snow-x:96%; --snow-size:5px; --snow-duration:10s; --snow-delay:-8s; }
+.sponsor-snow i:nth-child(40) { --snow-x:48%; --snow-size:4px; --snow-duration:8s; --snow-delay:-1s; }
+@keyframes sponsorSnowFall {
+  0% { transform: translate3d(0,-8px,0) rotate(0deg); opacity: 0; }
+  12% { opacity: .9; }
+  82% { opacity: .68; }
+  100% { transform: translate3d(22px,300px,0) rotate(90deg); opacity: 0; }
+}
+@media (max-width: 600px) {
+  .sponsors-section { padding-bottom: 44px; }
+  .sponsor-snow::before { height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-snow::before,
+  .sponsor-snow::after { opacity: .85; }
+}
