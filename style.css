@@ -3494,3 +3494,195 @@ body::after {
     font-size: .74rem;
   }
 }
+
+
+/* DEFINITIEVE HOOFDNAVIGATIE: zes belangrijke links zichtbaar, overige onder Meer */
+.site-nav-inner {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(6px, 1.15vw, 18px);
+}
+
+.site-nav-inner > a,
+.site-nav-group > summary {
+  min-height: 40px;
+  padding: 8px clamp(8px, 1.05vw, 15px);
+  border-radius: 7px;
+  font-size: clamp(.78rem, .9vw, .9rem);
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+.site-nav-inner > a {
+  flex: 0 0 auto;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav-inner > a:hover,
+.site-nav-inner > a.is-current {
+  color: #111;
+  background: #ff7900;
+}
+
+.site-nav-group {
+  flex: 0 0 auto;
+}
+
+.site-nav-group > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav-group > summary::after {
+  content: "⌄";
+  color: #ff7900;
+  font-size: .95rem;
+  transition: transform .18s ease;
+}
+
+.site-nav-group[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.site-nav-group:hover > summary,
+.site-nav-group[open] > summary,
+.site-nav-group:focus-within > summary {
+  color: #111;
+  background: #ff7900;
+}
+
+.site-nav-group:hover > summary::after,
+.site-nav-group[open] > summary::after,
+.site-nav-group:focus-within > summary::after {
+  color: #111;
+}
+
+.site-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  z-index: 30;
+  display: none;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid rgba(255,121,0,.45);
+  border-radius: 10px;
+  background: #171717;
+  box-shadow: 0 14px 28px rgba(0,0,0,.3);
+}
+
+.site-nav-group[open] .site-nav-dropdown {
+  display: grid;
+  gap: 4px;
+}
+
+.site-nav-dropdown a {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.site-nav-dropdown a:hover,
+.site-nav-dropdown a:focus-visible {
+  color: #111;
+  background: #ff7900;
+  transform: none;
+}
+
+/* Sponsorafdeling: duidelijke titel met directe link naar alle sponsors */
+.sponsor-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+
+.sponsor-section-heading .section-label {
+  margin: 0;
+}
+
+.sponsor-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d95800;
+  font-size: .88rem;
+  font-weight: 850;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s ease, transform .18s ease;
+}
+
+.sponsor-all-link:hover {
+  color: #171717;
+  transform: translateX(2px);
+}
+
+@media (max-width: 900px) {
+  .site-nav-inner {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 7px 12px;
+  }
+
+  .site-nav-inner > a,
+  .site-nav-group > summary {
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: .8rem;
+  }
+
+  .site-nav-dropdown {
+    top: calc(100% + 4px);
+    min-width: 205px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-nav-inner {
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 6px;
+  }
+
+  .site-nav-inner > a,
+  .site-nav-group > summary {
+    min-height: 34px;
+    padding: 6px 8px;
+    font-size: .75rem;
+  }
+
+  .site-nav-group[open] .site-nav-dropdown {
+    position: static;
+    display: grid;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .sponsor-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
