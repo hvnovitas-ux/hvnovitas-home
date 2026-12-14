@@ -3148,3 +3148,149 @@ body::after {
     aspect-ratio: 2.05 / 1;
   }
 }
+
+
+/* HERSTEL HERO: recreanten-aankondiging rechts, KiKa naast socials links */
+.hero {
+  min-height: clamp(270px, 24vw, 350px) !important;
+}
+.hero-inner {
+  width: min(1400px, calc(100% - 48px));
+  grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+  gap: clamp(24px, 3.2vw, 52px);
+  align-items: center;
+  padding: 22px 0;
+}
+.hero h1 {
+  font-size: clamp(3rem, 5vw, 4.65rem);
+  white-space: nowrap;
+}
+.hero .slogan {
+  margin-top: 8px;
+  font-size: clamp(1.4rem, 2.3vw, 2.05rem);
+}
+.hero p {
+  margin-top: 9px;
+  font-size: .94rem;
+}
+.hero-socials {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+.hero-socials a {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+}
+.hero-socials a img {
+  width: 21px;
+  height: 21px;
+  max-width: 21px;
+  max-height: 21px;
+}
+.hero-kika-banner {
+  display: block;
+  flex: 0 1 245px;
+  width: clamp(180px, 19vw, 245px);
+  max-width: 245px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 1;
+  margin: 0 0 0 6px;
+  object-fit: contain;
+  align-self: center;
+  border-radius: 9px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.2);
+}
+.hero-announcement {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  margin: 0;
+  transform: none;
+}
+.hero-announcement iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.85 / 1;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(0,0,0,.25);
+}
+.homepage-promo-section,
+.homepage-promo-inner,
+.homepage-promo-frame {
+  display: none !important;
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr);
+    gap: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 4.8vw, 3.8rem);
+  }
+  .hero-kika-banner {
+    width: 190px;
+    flex-basis: 190px;
+  }
+}
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0 !important;
+  }
+  .hero-inner {
+    width: min(680px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    padding: 22px 0 26px;
+  }
+  .hero-announcement {
+    order: 0;
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+  .hero-copy {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.7rem, 9vw, 4.2rem);
+    white-space: normal;
+  }
+  .hero-socials {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-kika-banner {
+    width: min(245px, 70vw);
+    max-width: 100%;
+    flex-basis: min(245px, 70vw);
+    margin: 8px 0 0;
+  }
+}
+@media (max-width: 560px) {
+  .hero-inner {
+    width: calc(100% - 24px);
+    gap: 14px;
+    padding: 18px 0 22px;
+  }
+  .hero-announcement iframe {
+    border-radius: 10px;
+    aspect-ratio: 1.9 / 1;
+  }
+  .hero-socials {
+    gap: 8px;
+  }
+}
