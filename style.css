@@ -3838,4 +3838,22 @@ body::after {
   }
 }
 
+/* Koptekst blijft binnen de eigen welkomstkolom en loopt niet onder de banner door */
+.intro-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.intro-copy h2 {
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: normal;
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.intro-event-banner {
+  min-width: 0;
+}
 
