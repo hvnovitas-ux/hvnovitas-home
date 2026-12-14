@@ -3997,3 +3997,196 @@ body::after {
   border-radius: 8px;
 }
 
+
+
+/* VOLLEDIG RESPONSIEVE BOVENKANT — hero, aankondiging en navigatie */
+.hero {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.hero-inner {
+  display: grid !important;
+  width: min(1500px, calc(100% - 64px));
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+  padding: clamp(22px, 2.4vw, 34px) 0 !important;
+}
+
+.hero-copy {
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+.hero h1 {
+  max-width: 100%;
+  font-size: clamp(2.6rem, 4.3vw, 4.6rem);
+  line-height: .98;
+  white-space: normal !important;
+  overflow-wrap: normal;
+}
+
+.hero .slogan {
+  font-size: clamp(1.3rem, 2.2vw, 2.05rem);
+  line-height: 1.08;
+}
+
+.hero-copy > p {
+  max-width: 100%;
+  font-size: clamp(.88rem, 1.2vw, 1.05rem);
+}
+
+.hero-announcement {
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  justify-self: end;
+  align-self: center;
+  transform: none !important;
+}
+
+.hero-announcement iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.9 / 1;
+  max-width: 100%;
+}
+
+/* Op tablets schakelt de hero tijdig over naar twee rustige rijen. */
+@media (max-width: 1000px) {
+  .hero-inner {
+    width: min(760px, calc(100% - 40px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px 0 !important;
+  }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 7vw, 4.2rem);
+  }
+
+  .hero .slogan {
+    font-size: clamp(1.25rem, 3.5vw, 1.9rem);
+  }
+
+  .hero-copy > p {
+    max-width: 620px;
+    font-size: 1rem;
+  }
+
+  .hero-socials {
+    justify-content: center !important;
+    flex-wrap: wrap;
+  }
+
+  .hero-announcement {
+    width: min(100%, 620px);
+    max-width: 620px;
+    justify-self: center;
+  }
+}
+
+/* Telefoons: alles schaalt mee en niets steekt buiten beeld. */
+@media (max-width: 600px) {
+  .hero-inner {
+    width: calc(100% - 28px);
+    gap: 16px;
+    padding: 18px 0 20px !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .hero .slogan {
+    font-size: clamp(1.15rem, 5.4vw, 1.6rem);
+  }
+
+  .hero-copy > p {
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  .hero-socials {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .hero-socials a {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-socials a img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .hero-announcement {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-announcement iframe {
+    aspect-ratio: 1.85 / 1;
+    border-radius: 9px;
+  }
+}
+
+/* Navigatie past zich aan in plaats van buiten het scherm te vallen. */
+.site-nav-inner {
+  width: min(1400px, calc(100% - 40px));
+  min-width: 0;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 4px clamp(4px, .75vw, 12px);
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.site-nav-inner > a,
+.site-nav-group > summary {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 6px clamp(7px, .8vw, 12px);
+  font-size: clamp(.7rem, .82vw, .84rem);
+}
+
+@media (max-width: 760px) {
+  .site-nav-inner {
+    width: 100%;
+    gap: 3px 5px;
+    padding: 7px 8px;
+    overflow: visible;
+  }
+
+  .site-nav-inner > a,
+  .site-nav-group > summary {
+    min-height: 33px;
+    padding: 5px 8px;
+    font-size: .73rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-nav-inner {
+    gap: 3px;
+  }
+
+  .site-nav-inner > a,
+  .site-nav-group > summary {
+    min-height: 31px;
+    padding: 4px 6px;
+    font-size: .68rem;
+  }
+}
+
