@@ -2880,3 +2880,271 @@ body::after {
   .sponsor-snow::before,
   .sponsor-snow::after { opacity: .85; }
 }
+
+
+/* =========================================================
+   HOMEPAGE HERINDELING — RUSTIGE HEADER, NAVIGATIE EN BANNER
+   ========================================================= */
+
+.hero {
+  min-height: clamp(245px, 19vw, 320px) !important;
+}
+
+.hero-inner {
+  width: min(1400px, calc(100% - 48px));
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  padding: 24px 0;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero .eyebrow {
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+
+.hero h1 {
+  margin: 7px 0 0;
+  font-size: clamp(3rem, 5vw, 4.7rem);
+  line-height: .96;
+  white-space: nowrap;
+}
+
+.hero .slogan {
+  margin-top: 9px;
+  font-size: clamp(1.45rem, 2.45vw, 2.15rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  margin: 10px 0 0;
+  font-size: .96rem;
+}
+
+.hero-socials {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 17px;
+}
+
+.hero-socials a {
+  width: 43px;
+  height: 43px;
+}
+
+.hero-socials a img {
+  width: 21px;
+  height: 21px;
+  max-width: 21px;
+  max-height: 21px;
+}
+
+.hero-kika-panel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-kika-banner {
+  display: block;
+  flex: 0 1 460px;
+  width: min(460px, 100%);
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 3 / 1;
+  margin: 0;
+  object-fit: contain;
+  align-self: center;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+}
+
+/* Hoofdnavigatie: één duidelijke rij, zonder dubbele snelkoppelingen */
+.site-nav {
+  position: relative;
+  z-index: 5;
+  background: linear-gradient(180deg, #202020 0%, #090909 100%);
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 4px solid #ff7900;
+  box-shadow: 0 7px 18px rgba(0,0,0,.16);
+}
+
+.site-nav-inner {
+  width: min(1400px, calc(100% - 48px));
+  min-height: 58px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(5px, 1vw, 16px);
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 850;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.is-current {
+  color: #111;
+  background: #ff7900;
+}
+
+.site-nav a:hover {
+  transform: translateY(-1px);
+}
+
+/* Kerst-/evenementenbanner blijft de grote blikvanger */
+.event-banner-section {
+  padding-top: 0;
+}
+
+/* Welkomstblok sluit rustiger aan op de seizoensbanner */
+.event-banner-section + main .section.intro {
+  padding-top: clamp(20px, 2.5vw, 32px);
+  padding-bottom: 24px;
+}
+
+/* Aankondiging uit de header, nu als brede banner onder de welkomsttekst */
+.homepage-promo-section {
+  padding: 0 0 clamp(28px, 4vw, 48px);
+  background: #fff;
+}
+
+.homepage-promo-inner {
+  width: min(1400px, calc(100% - 48px));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  line-height: 0;
+  background: #111;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.homepage-promo-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.18 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0 !important;
+  }
+
+  .hero-inner {
+    width: min(700px, calc(100% - 32px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 0 26px;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 4.4rem);
+    white-space: normal;
+  }
+
+  .hero-socials {
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .hero-kika-panel {
+    justify-content: center;
+  }
+
+  .hero-kika-banner {
+    flex: 0 1 440px;
+    width: min(440px, 100%);
+  }
+
+  .site-nav-inner {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 0 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    padding: 8px 11px;
+    font-size: .82rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-inner {
+    width: calc(100% - 28px);
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.55rem, 12vw, 3.6rem);
+  }
+
+  .hero .slogan {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  .hero p {
+    font-size: .9rem;
+  }
+
+  .site-nav-inner {
+    padding: 0 8px;
+  }
+
+  .site-nav a {
+    min-height: 36px;
+    padding: 7px 10px;
+    font-size: .78rem;
+  }
+
+  .homepage-promo-inner {
+    width: calc(100% - 28px);
+    border-radius: 12px;
+  }
+
+  .homepage-promo-frame {
+    aspect-ratio: 2.05 / 1;
+  }
+}
