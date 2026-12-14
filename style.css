@@ -3772,3 +3772,70 @@ body::after {
   }
 }
 
+/* Welcome layout: CMS-banner klein rechts naast de welkomsttekst */
+.intro .content-narrow.intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, .82fr);
+  column-gap: clamp(24px, 3vw, 42px);
+  row-gap: 18px;
+  align-items: start;
+}
+
+.intro-copy {
+  min-width: 0;
+}
+
+.intro-event-banner {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1600 / 450;
+  align-self: start;
+  justify-self: end;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255,121,0,.85);
+  border-radius: 12px;
+  background: #101010;
+  box-shadow: 0 9px 22px rgba(0,0,0,.14);
+  line-height: 0;
+}
+
+.intro-event-banner iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #101010;
+}
+
+.intro .content-narrow .intro-kika-placement {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+}
+
+/* Op kleinere schermen komt de banner onder de welkomsttekst. */
+@media (max-width: 900px) {
+  .intro .content-narrow.intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .intro-event-banner {
+    width: min(100%, 560px);
+    max-width: 560px;
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  .intro .content-narrow .intro-kika-placement {
+    grid-column: 1;
+  }
+}
+
+
