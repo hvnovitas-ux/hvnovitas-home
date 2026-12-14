@@ -3857,3 +3857,123 @@ body::after {
   min-width: 0;
 }
 
+/* Definitieve welkomstindeling: kop en banner naast elkaar, tekst eronder over volle breedte */
+.intro .content-narrow.intro-grid {
+  display: block;
+}
+
+.intro-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+  gap: clamp(24px, 3vw, 46px);
+  align-items: center;
+  width: 100%;
+}
+
+.intro-heading {
+  min-width: 0;
+}
+
+.intro-heading .novitas-welcome-label {
+  margin-bottom: 18px;
+}
+
+.intro-heading h2 {
+  max-width: 100%;
+  margin: 0;
+  white-space: normal !important;
+  overflow-wrap: normal;
+  font-size: clamp(2.2rem, 3.6vw, 3.35rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.intro-event-banner {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  aspect-ratio: 1600 / 450;
+  align-self: center;
+  justify-self: end;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid rgba(255,121,0,.85);
+  border-radius: 12px;
+  background: #101010;
+  box-shadow: 0 9px 22px rgba(0,0,0,.14);
+  line-height: 0;
+}
+
+.intro-event-banner iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #101010;
+}
+
+.intro-body {
+  width: 100%;
+  max-width: none;
+  margin-top: 28px;
+}
+
+.intro-body p {
+  max-width: none;
+}
+
+.intro-body h3 {
+  margin-top: 24px;
+}
+
+.intro .content-narrow .intro-kika-placement {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* Op mobiel onder elkaar, op desktop blijft alleen de kop naast de banner. */
+@media (max-width: 900px) {
+  .intro-top-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .intro-heading h2 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+
+  .intro-event-banner {
+    width: min(100%, 560px);
+    max-width: 560px;
+    justify-self: start;
+  }
+
+  .intro-body {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-top-row {
+    gap: 16px;
+  }
+
+  .intro-heading h2 {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+  }
+
+  .intro-event-banner {
+    border-radius: 10px;
+  }
+
+  .intro-body {
+    margin-top: 20px;
+  }
+}
+
