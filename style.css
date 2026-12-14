@@ -3686,3 +3686,89 @@ body::after {
     gap: 6px;
   }
 }
+
+/* Compacte homepage-kop: minder verticale ruimte, inhoud blijft hetzelfde */
+@media (min-width: 901px) {
+  .hero {
+    min-height: 0 !important;
+  }
+
+  .hero-inner {
+    width: min(1500px, calc(100% - 64px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 650px);
+    gap: clamp(24px, 3vw, 48px);
+    padding: 18px 0 !important;
+  }
+
+  .hero-announcement {
+    max-width: 650px;
+    transform: none;
+  }
+
+  .hero-announcement iframe {
+    aspect-ratio: 1.9 / 1;
+    border-radius: 12px;
+  }
+
+  .hero h1 {
+    margin-top: 5px;
+    font-size: clamp(3.2rem, 4.5vw, 4.7rem);
+  }
+
+  .slogan {
+    margin-top: 9px;
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  }
+
+  .hero-copy > p {
+    margin: 10px 0 0;
+    font-size: clamp(.95rem, 1.25vw, 1.15rem);
+  }
+
+  .hero-socials {
+    gap: 10px;
+    margin-top: 17px;
+  }
+
+  .hero-socials a {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Lagere menubalk, zonder de links te veranderen */
+@media (min-width: 901px) {
+  .site-nav-inner {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+  }
+
+  .site-nav-inner > a,
+  .site-nav-group > summary {
+    min-height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+}
+
+/* Op mobiel blijft de kop netjes onder elkaar staan */
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0 !important;
+  }
+
+  .hero-inner {
+    padding-top: 16px !important;
+    padding-bottom: 18px !important;
+    gap: 14px;
+  }
+
+  .hero-announcement {
+    max-width: 520px;
+  }
+
+  .hero-socials {
+    margin-top: 12px;
+  }
+}
+
