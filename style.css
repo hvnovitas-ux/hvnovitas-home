@@ -4496,3 +4496,12 @@ body::after {
   }
 }
 
+
+
+/* De lege strook verdwijnt wanneer de kerstslinger in het CMS uit staat. */
+html:not(.has-christmas-garland) .intro {
+  padding-bottom: 0 !important;
+}
+html.has-christmas-garland .intro {
+  padding-bottom: 24px !important;
+}
