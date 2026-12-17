@@ -4430,14 +4430,14 @@ body::after {
 
 
 
-/* HV Novitas kerstslinger — zichtbaar via dezelfde kerstinstelling als sponsorversiering */
+/* Elegante kerstslinger: exact dezelfde maximale breedte als de website-inhoud */
 .christmas-garland {
   position: relative;
   z-index: 8;
   display: block;
-  width: 100%;
-  height: clamp(58px, 6.2vw, 104px);
-  margin: -20px 0 -18px;
+  width: min(1180px, calc(100% - 40px));
+  height: clamp(42px, 4.4vw, 60px);
+  margin: -10px auto -8px;
   overflow: visible;
   pointer-events: none;
   background: transparent;
@@ -4457,34 +4457,36 @@ body::after {
 .christmas-garland .garland-bulb-glass {
   transform-box: fill-box;
   transform-origin: center top;
-  animation: novitasGarlandGlow 2.6s ease-in-out infinite alternate;
+  animation: novitasGarlandGlow 3.2s ease-in-out infinite alternate;
 }
 
 .christmas-garland .garland-bulbs use:nth-child(3n) .garland-bulb-glass {
-  animation-delay: -.8s;
+  animation-delay: -1s;
 }
 
 .christmas-garland .garland-bulbs use:nth-child(3n + 1) .garland-bulb-glass {
-  animation-delay: -1.5s;
+  animation-delay: -2s;
 }
 
 @keyframes novitasGarlandGlow {
-  0% { opacity: .78; }
+  0% { opacity: .82; }
   45% { opacity: 1; }
   100% { opacity: .9; }
 }
 
 @media (max-width: 760px) {
   .christmas-garland {
-    height: 58px;
-    margin: -12px 0 -10px;
+    width: calc(100% - 28px);
+    height: 38px;
+    margin: -5px auto -4px;
   }
 }
 
 @media (max-width: 420px) {
   .christmas-garland {
-    height: 48px;
-    margin: -8px 0 -8px;
+    width: calc(100% - 20px);
+    height: 32px;
+    margin: -3px auto -3px;
   }
 }
 
