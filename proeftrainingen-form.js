@@ -104,6 +104,7 @@ form.addEventListener("submit", async (event) => {
     telefoon: val("telefoon"),
     opmerkingen: val("opmerkingen"),
     toestemming: true,
+    aanvraagtype: "Proeftraining",
     status: "Nieuw",
     bron: "website",
     created: Date.now()
