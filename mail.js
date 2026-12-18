@@ -130,6 +130,8 @@ export async function mailBevestiging(gegevens) {
 
         ontvanger: ontvanger,
 
+        aanvraagtype: gegevens.aanvraagtype || "Lidmaatschap",
+
         voornaam: gegevens.voornaam,
         achternaam: gegevens.achternaam,
 
