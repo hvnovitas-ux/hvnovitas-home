@@ -430,6 +430,8 @@ function verzamelGegevens() {
         ouderTelefoon: document.getElementById("ouderTelefoon").value.trim(),
         ouderEmail: document.getElementById("ouderEmail").value.trim(),
 
+        aanvraagtype: "Lidmaatschap",
+
         voorwaarden: document.getElementById("voorwaarden").checked,
 
         handtekening: canvas.toDataURL("image/png"),
