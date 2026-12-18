@@ -54,6 +54,8 @@ export async function mailNaarHV(gegevens) {
 
     const templateParams = {
 
+        aanvraagtype: gegevens.aanvraagtype || "Lidmaatschap",
+
         voornaam: gegevens.voornaam,
         achternaam: gegevens.achternaam,
 
